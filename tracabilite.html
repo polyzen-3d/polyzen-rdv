@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tracabilite — POLYZEN 3D</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f0f4ff;color:#1a1a2e;min-height:100vh}
+
+.header{background:white;border-bottom:1px solid #e0e0e0;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
+.logo{font-size:16px;font-weight:700;color:#333}
+.logo span{color:#7c3aed}
+.btn-new{padding:9px 18px;background:#7c3aed;color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+
+.container{max-width:900px;margin:0 auto;padding:20px 12px}
+
+/* STATS */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:20px}
+.stat-card{background:white;border-radius:10px;padding:14px 16px;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.stat-num{font-size:24px;font-weight:800;color:#7c3aed}
+.stat-label{font-size:11px;color:#888;margin-top:2px}
+
+/* SEARCH */
+.search-bar{background:white;border-radius:10px;padding:12px 16px;margin-bottom:16px;display:flex;gap:10px;align-items:center;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+.search-bar input{flex:1;border:none;outline:none;font-size:14px;color:#333}
+.search-bar input::placeholder{color:#bbb}
+
+/* FILTRES */
+.filtres{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.filtre{padding:7px 14px;border:1px solid #e0e0e0;border-radius:20px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:#666}
+.filtre.active{background:#7c3aed;color:white;border-color:#7c3aed}
+
+/* CARTES FICHES */
+.fiches-grid{display:flex;flex-direction:column;gap:10px}
+.fiche-card{background:white;border-radius:12px;box-shadow:0 2px 8px rgba(0,0,0,0.06);overflow:hidden;border-left:4px solid #e0e0e0;cursor:pointer;transition:box-shadow .2s}
+.fiche-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.1)}
+.fiche-card.statut-depose{border-left-color:#1a73e8}
+.fiche-card.statut-scan{border-left-color:#E67E22}
+.fiche-card.statut-impression{border-left-color:#9b59b6}
+.fiche-card.statut-finition{border-left-color:#e67e22}
+.fiche-card.statut-pret{border-left-color:#0F9D58}
+.fiche-card.statut-rendu{border-left-color:#95a5a6}
+
+.fiche-header{padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.fiche-info{flex:1;min-width:0}
+.fiche-ref{font-size:16px;font-weight:800;color:#333;margin-bottom:3px}
+.fiche-client{font-size:14px;font-weight:600;color:#555}
+.fiche-piece{font-size:12px;color:#888;margin-top:2px}
+.fiche-meta{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.fiche-tag{font-size:10px;font-weight:700;padding:3px 9px;border-radius:12px;white-space:nowrap}
+.tag-depose{background:#dbeafe;color:#1e40af}
+.tag-scan{background:#ffedd5;color:#9a3412}
+.tag-impression{background:#ede9fe;color:#5b21b6}
+.tag-finition{background:#fef3c7;color:#92400e}
+.tag-pret{background:#d1fae5;color:#065f46}
+.tag-rendu{background:#f3f4f6;color:#6b7280}
+
+.fiche-right{display:flex;flex-direction:column;align-items:flex-end;gap:6px;flex-shrink:0}
+.fiche-date{font-size:11px;color:#999}
+
+.fiche-details{padding:0 16px 14px;display:none;border-top:1px solid #f0f0f0;margin-top:0}
+.fiche-details.open{display:block}
+.detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+.detail-item{font-size:12px}
+.detail-label{color:#888;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.5px}
+.detail-value{color:#333;font-weight:600;margin-top:2px}
+.detail-notes{background:#fff8e1;border-left:3px solid #ffd54f;padding:8px 10px;border-radius:4px;font-size:12px;color:#555;margin-top:8px;white-space:pre-wrap}
+
+.fiche-actions{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}
+.fiche-btn{padding:7px 14px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit}
+.fiche-btn-statut{background:#7c3aed;color:white}
+.fiche-btn-ticket{background:#f3e8ff;color:#7c3aed;border:1px solid #ddd8fe}
+.fiche-btn-edit{background:#f0f4ff;color:#1a73e8;border:1px solid #dbeafe}
+.fiche-btn-delete{background:#fee2e2;color:#991b1b;border:1px solid #fecaca}
+
+/* MODAL NOUVELLE FICHE */
+.modal-overlay{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:2000;align-items:center;justify-content:center;padding:12px}
+.modal-overlay.show{display:flex}
+.modal-box{background:white;border-radius:14px;padding:24px;width:100%;max-width:520px;max-height:90vh;overflow-y:auto;box-shadow:0 8px 40px rgba(0,0,0,0.25)}
+.modal-title{font-size:16px;font-weight:700;color:#333;margin-bottom:4px}
+.modal-sub{font-size:12px;color:#888;margin-bottom:18px}
+.modal-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.modal-field{display:flex;flex-direction:column;gap:4px}
+.modal-field.full{grid-column:1/-1}
+.modal-field label{font-size:11px;font-weight:600;color:#666;text-transform:uppercase;letter-spacing:0.5px}
+.modal-field input,.modal-field textarea,.modal-field select{padding:9px 11px;border:1px solid #ddd;border-radius:8px;font-size:13px;outline:none;font-family:inherit}
+.modal-field input:focus,.modal-field textarea:focus{border-color:#7c3aed}
+.modal-field textarea{resize:vertical;min-height:60px}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end}
+.modal-btn{padding:9px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none;font-family:inherit}
+
+/* ZONE IMPRESSION */
+@media print{body>*:not(#print-zone){display:none!important}#print-zone{display:block!important}@page{margin:8mm}}
+#print-zone{display:none}
+
+/* EMPTY */
+.empty{text-align:center;padding:60px 20px;color:#999;font-size:14px}
+.empty-icon{font-size:48px;margin-bottom:12px}
+
+@media(max-width:600px){
+  .stats{grid-template-columns:1fr 1fr}
+  .modal-grid{grid-template-columns:1fr}
+  .detail-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="logo"><span>POLYZEN</span> 3D &mdash; Traçabilité Atelier</div>
+  <button class="btn-new" onclick="ouvrirModal()">+ Nouvelle fiche</button>
+</div>
+
+<div class="container">
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat-card"><div class="stat-num" id="stat-total">0</div><div class="stat-label">Total fiches</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-encours" style="color:#E67E22">0</div><div class="stat-label">En cours</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-pret" style="color:#0F9D58">0</div><div class="stat-label">Prêtes</div></div>
+    <div class="stat-card"><div class="stat-num" id="stat-rendu" style="color:#95a5a6">0</div><div class="stat-label">Rendues</div></div>
+  </div>
+
+  <!-- RECHERCHE -->
+  <div class="search-bar">
+    <span style="color:#bbb;font-size:16px">&#x1F50D;</span>
+    <input type="text" id="search-input" placeholder="Rechercher par client, reference, piece..." oninput="filtrerFiches()">
+  </div>
+
+  <!-- FILTRES -->
+  <div class="filtres">
+    <button class="filtre active" onclick="setFiltre('tous',this)">Tous</button>
+    <button class="filtre" onclick="setFiltre('Depose',this)">Deposé</button>
+    <button class="filtre" onclick="setFiltre('En impression',this)">En impression</button>
+    <button class="filtre" onclick="setFiltre('Pret a rendre',this)">Prêt</button>
+    <button class="filtre" onclick="setFiltre('Rendu',this)">Rendu</button>
+  </div>
+
+  <!-- LISTE -->
+  <div class="fiches-grid" id="fiches-list">
+    <div class="empty"><div class="empty-icon">&#x1F3F7;&#xFE0F;</div>Aucune fiche. Cliquez sur "+ Nouvelle fiche" pour commencer.</div>
+  </div>
+</div>
+
+<!-- MODAL NOUVELLE/EDITER FICHE -->
+<div class="modal-overlay" id="modal-overlay" onclick="if(event.target===this)fermerModal()">
+  <div class="modal-box">
+    <div class="modal-title" id="modal-title">Nouvelle fiche de traçabilité</div>
+    <div class="modal-sub">Les infos seront intégrées dans le QR code</div>
+    <div class="modal-grid">
+      <div class="modal-field">
+        <label>N° Référence *</label>
+        <input type="text" id="f-ref" placeholder="Ex: BDC-2026-042">
+      </div>
+      <div class="modal-field">
+        <label>Date dépôt</label>
+        <input type="date" id="f-date">
+      </div>
+      <div class="modal-field">
+        <label>Nom client *</label>
+        <input type="text" id="f-client" placeholder="Prénom Nom">
+      </div>
+      <div class="modal-field">
+        <label>Téléphone</label>
+        <input type="tel" id="f-tel" placeholder="06 XX XX XX XX">
+      </div>
+      <div class="modal-field full">
+        <label>Description de la pièce *</label>
+        <input type="text" id="f-piece" placeholder="Ex: Phare avant voiture de circuit - reproduction">
+      </div>
+      <div class="modal-field">
+        <label>Matière</label>
+        <input type="text" id="f-matiere" placeholder="PLA, PETG, Résine...">
+      </div>
+      <div class="modal-field">
+        <label>Couleur</label>
+        <input type="text" id="f-couleur" placeholder="Noir mat, Blanc...">
+      </div>
+      <div class="modal-field full">
+        <label>Notes atelier</label>
+        <textarea id="f-notes" placeholder="Instructions, tolérances, finitions, remarques..."></textarea>
+      </div>
+      <div class="modal-field full">
+        <label>Statut initial</label>
+        <select id="f-statut">
+          <option value="Depose">Déposé</option>
+          <option value="En cours de scan">En cours de scan</option>
+          <option value="En impression">En impression</option>
+          <option value="Finition">Finition</option>
+          <option value="Pret a rendre">Prêt à rendre</option>
+          <option value="Rendu">Rendu au client</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-actions">
+      <button class="modal-btn" style="background:#f0f0f0;color:#666" onclick="fermerModal()">Annuler</button>
+      <button class="modal-btn" style="background:#f3e8ff;color:#7c3aed;border:1px solid #ddd8fe" onclick="sauverEtImprimer()">&#x1F4BE; Sauver + Ticket</button>
+      <button class="modal-btn" style="background:#7c3aed;color:white" onclick="sauverFiche()">&#x1F4BE; Sauvegarder</button>
+    </div>
+  </div>
+</div>
+
+<!-- ZONE IMPRESSION -->
+<div id="print-zone"></div>
+
+<script>
+// ── STOCKAGE LOCAL (sessionStorage pour la session, localStorage pour persistance) ──
+var STORAGE_KEY = 'polyzen_tracabilite_fiches';
+var fiches = [];
+var filtreCourant = 'tous';
+var ficheEditIdx = -1;
+
+var STATUTS = ['Depose','En cours de scan','En impression','Finition','Pret a rendre','Rendu'];
+var STATUT_LABELS = {
+  'Depose': 'Déposé',
+  'En cours de scan': 'En cours de scan',
+  'En impression': 'En impression',
+  'Finition': 'Finition',
+  'Pret a rendre': 'Prêt à rendre',
+  'Rendu': 'Rendu'
+};
+var STATUT_TAGS = {
+  'Depose': 'tag-depose',
+  'En cours de scan': 'tag-scan',
+  'En impression': 'tag-impression',
+  'Finition': 'tag-finition',
+  'Pret a rendre': 'tag-pret',
+  'Rendu': 'tag-rendu'
+};
+var STATUT_CLASS = {
+  'Depose': 'statut-depose',
+  'En cours de scan': 'statut-scan',
+  'En impression': 'statut-impression',
+  'Finition': 'statut-finition',
+  'Pret a rendre': 'statut-pret',
+  'Rendu': 'statut-rendu'
+};
+
+// ── CHARGEMENT / SAUVEGARDE ──
+function chargerFiches() {
+  try {
+    var data = localStorage.getItem(STORAGE_KEY);
+    fiches = data ? JSON.parse(data) : [];
+  } catch(e) { fiches = []; }
+}
+
+function sauvegarderFiches() {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(fiches)); } catch(e) {}
+}
+
+// ── RENDER ──
+function updateStats() {
+  document.getElementById('stat-total').textContent = fiches.length;
+  document.getElementById('stat-encours').textContent = fiches.filter(function(f) {
+    return f.statut !== 'Rendu' && f.statut !== 'Pret a rendre';
+  }).length;
+  document.getElementById('stat-pret').textContent = fiches.filter(function(f) {
+    return f.statut === 'Pret a rendre';
+  }).length;
+  document.getElementById('stat-rendu').textContent = fiches.filter(function(f) {
+    return f.statut === 'Rendu';
+  }).length;
+}
+
+function setFiltre(f, btn) {
+  filtreCourant = f;
+  document.querySelectorAll('.filtre').forEach(function(b) { b.classList.remove('active'); });
+  btn.classList.add('active');
+  renderFiches();
+}
+
+function filtrerFiches() { renderFiches(); }
+
+function renderFiches() {
+  var q = (document.getElementById('search-input').value || '').toLowerCase();
+  var list = fiches.filter(function(f, i) {
+    f._idx = i;
+    var matchFiltre = filtreCourant === 'tous' || f.statut === filtreCourant;
+    var matchSearch = !q ||
+      (f.client || '').toLowerCase().includes(q) ||
+      (f.ref || '').toLowerCase().includes(q) ||
+      (f.piece || '').toLowerCase().includes(q) ||
+      (f.tel || '').includes(q);
+    return matchFiltre && matchSearch;
+  }).reverse();
+
+  updateStats();
+
+  var container = document.getElementById('fiches-list');
+  if (!list.length) {
+    container.innerHTML = '<div class="empty"><div class="empty-icon">&#x1F50D;</div>Aucune fiche trouvée</div>';
+    return;
+  }
+
+  container.innerHTML = list.map(function(f) {
+    var i = f._idx;
+    var statutLabel = STATUT_LABELS[f.statut] || f.statut;
+    var statutTag = STATUT_TAGS[f.statut] || '';
+    var statutClass = STATUT_CLASS[f.statut] || '';
+    var dateAff = f.date ? new Date(f.date).toLocaleDateString('fr-FR') : '—';
+
+    return '<div class="fiche-card ' + statutClass + '" id="fiche-' + i + '">' +
+      '<div class="fiche-header" onclick="toggleDetails(' + i + ')">' +
+        '<div class="fiche-info">' +
+          '<div class="fiche-ref">' + (f.ref || '—') + '</div>' +
+          '<div class="fiche-client">' + (f.client || '—') + (f.tel ? ' &mdash; ' + f.tel : '') + '</div>' +
+          '<div class="fiche-piece">' + (f.piece || '') + '</div>' +
+          '<div class="fiche-meta">' +
+            '<span class="fiche-tag ' + statutTag + '">' + statutLabel + '</span>' +
+            (f.matiere ? '<span class="fiche-tag" style="background:#f3f4f6;color:#374151">' + f.matiere + '</span>' : '') +
+            (f.couleur ? '<span class="fiche-tag" style="background:#fdf2f8;color:#9d174d">' + f.couleur + '</span>' : '') +
+          '</div>' +
+        '</div>' +
+        '<div class="fiche-right">' +
+          '<div class="fiche-date">' + dateAff + '</div>' +
+          '<span style="color:#bbb;font-size:11px">▼</span>' +
+        '</div>' +
+      '</div>' +
+      '<div class="fiche-details" id="details-' + i + '">' +
+        '<div class="detail-grid">' +
+          '<div class="detail-item"><div class="detail-label">Reference</div><div class="detail-value">' + (f.ref||'—') + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Date depot</div><div class="detail-value">' + dateAff + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Client</div><div class="detail-value">' + (f.client||'—') + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Telephone</div><div class="detail-value">' + (f.tel||'—') + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Matiere</div><div class="detail-value">' + (f.matiere||'—') + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Couleur</div><div class="detail-value">' + (f.couleur||'—') + '</div></div>' +
+        '</div>' +
+        (f.notes ? '<div class="detail-notes">' + f.notes + '</div>' : '') +
+        '<div style="margin-top:12px">' +
+          '<div class="detail-label" style="margin-bottom:6px">Changer le statut</div>' +
+          '<select onchange="changerStatut(' + i + ',this.value)" style="padding:7px 10px;border:1px solid #ddd;border-radius:7px;font-size:12px;font-family:inherit;outline:none;margin-bottom:10px">' +
+            STATUTS.map(function(s) {
+              return '<option value="' + s + '"' + (s === f.statut ? ' selected' : '') + '>' + (STATUT_LABELS[s]||s) + '</option>';
+            }).join('') +
+          '</select>' +
+        '</div>' +
+        '<div class="fiche-actions">' +
+          '<button class="fiche-btn fiche-btn-ticket" onclick="imprimerFiche(' + i + ')">&#x1F5A8;&#xFE0F; Imprimer ticket</button>' +
+          '<button class="fiche-btn fiche-btn-edit" onclick="editerFiche(' + i + ')">&#x270F;&#xFE0F; Modifier</button>' +
+          '<button class="fiche-btn fiche-btn-delete" onclick="supprimerFiche(' + i + ')">&#x1F5D1;&#xFE0F; Supprimer</button>' +
+        '</div>' +
+      '</div>' +
+    '</div>';
+  }).join('');
+}
+
+function toggleDetails(i) {
+  var el = document.getElementById('details-' + i);
+  if (el) el.classList.toggle('open');
+}
+
+// ── MODAL ──
+function ouvrirModal(idx) {
+  ficheEditIdx = idx !== undefined ? idx : -1;
+  document.getElementById('modal-title').textContent = ficheEditIdx >= 0 ? 'Modifier la fiche' : 'Nouvelle fiche de traçabilité';
+  var today = new Date().toISOString().split('T')[0];
+
+  if (ficheEditIdx >= 0) {
+    var f = fiches[ficheEditIdx];
+    document.getElementById('f-ref').value    = f.ref || '';
+    document.getElementById('f-date').value   = f.date || today;
+    document.getElementById('f-client').value = f.client || '';
+    document.getElementById('f-tel').value    = f.tel || '';
+    document.getElementById('f-piece').value  = f.piece || '';
+    document.getElementById('f-matiere').value = f.matiere || '';
+    document.getElementById('f-couleur').value = f.couleur || '';
+    document.getElementById('f-notes').value  = f.notes || '';
+    document.getElementById('f-statut').value = f.statut || 'Depose';
+  } else {
+    document.getElementById('f-ref').value    = '';
+    document.getElementById('f-date').value   = today;
+    document.getElementById('f-client').value = '';
+    document.getElementById('f-tel').value    = '';
+    document.getElementById('f-piece').value  = '';
+    document.getElementById('f-matiere').value = '';
+    document.getElementById('f-couleur').value = '';
+    document.getElementById('f-notes').value  = '';
+    document.getElementById('f-statut').value = 'Depose';
+  }
+  document.getElementById('modal-overlay').classList.add('show');
+}
+
+function fermerModal() {
+  document.getElementById('modal-overlay').classList.remove('show');
+}
+
+function lireFicheDepuisModal() {
+  return {
+    ref:     document.getElementById('f-ref').value.trim(),
+    date:    document.getElementById('f-date').value,
+    client:  document.getElementById('f-client').value.trim(),
+    tel:     document.getElementById('f-tel').value.trim(),
+    piece:   document.getElementById('f-piece').value.trim(),
+    matiere: document.getElementById('f-matiere').value.trim(),
+    couleur: document.getElementById('f-couleur').value.trim(),
+    notes:   document.getElementById('f-notes').value.trim(),
+    statut:  document.getElementById('f-statut').value,
+    cree:    new Date().toISOString()
+  };
+}
+
+function sauverFiche() {
+  var f = lireFicheDepuisModal();
+  if (!f.ref || !f.client) { alert('Reference et client obligatoires'); return; }
+  if (ficheEditIdx >= 0) { fiches[ficheEditIdx] = f; }
+  else { fiches.push(f); }
+  sauvegarderFiches();
+  fermerModal();
+  renderFiches();
+}
+
+function sauverEtImprimer() {
+  var f = lireFicheDepuisModal();
+  if (!f.ref || !f.client) { alert('Reference et client obligatoires'); return; }
+  if (ficheEditIdx >= 0) { fiches[ficheEditIdx] = f; }
+  else { fiches.push(f); }
+  sauvegarderFiches();
+  fermerModal();
+  renderFiches();
+  var idx = ficheEditIdx >= 0 ? ficheEditIdx : fiches.length - 1;
+  setTimeout(function() { imprimerFiche(idx); }, 300);
+}
+
+function editerFiche(i) { ouvrirModal(i); }
+
+function supprimerFiche(i) {
+  if (!confirm('Supprimer définitivement cette fiche ?')) return;
+  fiches.splice(i, 1);
+  sauvegarderFiches();
+  renderFiches();
+}
+
+function changerStatut(i, statut) {
+  fiches[i].statut = statut;
+  sauvegarderFiches();
+  renderFiches();
+  // Ré-ouvrir les détails
+  setTimeout(function() {
+    var el = document.getElementById('details-' + i);
+    if (el) el.classList.add('open');
+  }, 50);
+}
+
+// ── IMPRESSION TICKET ──
+function imprimerFiche(i) {
+  var f = fiches[i];
+  if (!f) return;
+
+  var dateAff = f.date ? new Date(f.date).toLocaleDateString('fr-FR') : new Date().toLocaleDateString('fr-FR');
+  var statutLabel = STATUT_LABELS[f.statut] || f.statut;
+  var statutColors = {
+    'Depose':'#1a73e8','En cours de scan':'#E67E22','En impression':'#9b59b6',
+    'Finition':'#e67e22','Pret a rendre':'#0F9D58','Rendu':'#95a5a6'
+  };
+  var statutColor = statutColors[f.statut] || '#333';
+
+  var qrData = encodeURIComponent(
+    'REF:' + f.ref + '\nCLIENT:' + f.client + '\nTEL:' + (f.tel||'') + '\nPIECE:' + f.piece
+  );
+  var qrUrl = 'https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=' + qrData;
+
+  var html =
+    '<div style="font-family:Arial,sans-serif;max-width:100%">' +
+    '<div style="border:2px solid #7c3aed;border-radius:10px;padding:16px;background:white">' +
+
+    // Header
+    '<div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #7c3aed;padding-bottom:12px;margin-bottom:14px">' +
+      '<div>' +
+        '<div style="font-size:20px;font-weight:900;color:#7c3aed;letter-spacing:1px">TICKET ATELIER</div>' +
+        '<div style="font-size:10px;color:#888;margin-top:2px;letter-spacing:1px">POLYZEN 3D — Impression 3D & Gravure Laser</div>' +
+        '<div style="font-size:26px;font-weight:900;color:#333;margin-top:6px;letter-spacing:2px">' + f.ref + '</div>' +
+      '</div>' +
+      '<div style="text-align:center">' +
+        '<img src="' + qrUrl + '" width="100" height="100" style="display:block;border:1px solid #eee;border-radius:6px">' +
+        '<div style="font-size:9px;color:#999;margin-top:3px">Scanner pour infos</div>' +
+      '</div>' +
+    '</div>' +
+
+    // Statut
+    '<div style="display:inline-block;background:' + statutColor + ';color:white;padding:5px 14px;border-radius:20px;font-size:12px;font-weight:700;margin-bottom:12px">' +
+      statutLabel.toUpperCase() +
+    '</div>' +
+
+    // Infos
+    '<table style="width:100%;border-collapse:collapse;font-size:13px;margin-bottom:12px">' +
+      '<tr><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;width:30%;vertical-align:top">CLIENT</td>' +
+      '<td style="padding:5px 0;font-weight:800;font-size:14px">' + f.client + '</td></tr>' +
+      '<tr style="background:#f8f9fa"><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;vertical-align:top">TEL</td>' +
+      '<td style="padding:5px 0;font-weight:700;font-size:14px">' + (f.tel || '—') + '</td></tr>' +
+      '<tr><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;vertical-align:top">PIECE</td>' +
+      '<td style="padding:5px 0;font-weight:600">' + (f.piece || '—') + '</td></tr>' +
+      '<tr style="background:#f8f9fa"><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px">MATIERE</td>' +
+      '<td style="padding:5px 0">' + (f.matiere || '—') + '</td></tr>' +
+      '<tr><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px">COULEUR</td>' +
+      '<td style="padding:5px 0">' + (f.couleur || '—') + '</td></tr>' +
+      '<tr style="background:#f8f9fa"><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px">DATE</td>' +
+      '<td style="padding:5px 0">' + dateAff + '</td></tr>' +
+    '</table>' +
+
+    (f.notes ?
+      '<div style="background:#fff8e1;border:1px solid #ffd54f;border-radius:6px;padding:10px 12px;margin-bottom:12px">' +
+        '<div style="font-size:10px;font-weight:800;color:#e65100;letter-spacing:1px;margin-bottom:4px">NOTES ATELIER</div>' +
+        '<div style="font-size:12px;color:#333;white-space:pre-wrap">' + f.notes + '</div>' +
+      '</div>' : '') +
+
+    // Footer
+    '<div style="border-top:1px dashed #ddd;padding-top:8px;display:flex;justify-content:space-between;align-items:center">' +
+      '<div style="font-size:10px;color:#aaa">Scannez le QR pour retrouver la pièce</div>' +
+      '<div style="font-size:10px;color:#aaa">polyzen3d.fr</div>' +
+    '</div>' +
+
+    '</div></div>';
+
+  document.getElementById('print-zone').innerHTML = html;
+  setTimeout(function() { window.print(); }, 200);
+}
+
+// ── INIT ──
+chargerFiches();
+renderFiches();
+</script>
+</body>
+</html>

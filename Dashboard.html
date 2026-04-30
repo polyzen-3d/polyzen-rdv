@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>POLYZEN RDV — Dashboard</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -17,341 +17,244 @@
   --gris:   #6b7280;
   --border: #e5e7eb;
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--texte); min-height: 100vh; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--texte);min-height:100vh;min-height:100dvh;-webkit-font-smoothing:antialiased}
 
-.header {
-  background: white;
-  border-bottom: 1px solid var(--border);
-  padding: 14px 24px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: sticky; top: 0; z-index: 100;
+.header{
+  background:white;border-bottom:1px solid var(--border);
+  padding:12px 16px;display:flex;align-items:center;
+  justify-content:space-between;position:sticky;top:0;z-index:100;
+  gap:8px;flex-wrap:wrap;
 }
-.header-logo { font-size: 16px; font-weight: 700; color: var(--texte); }
-.header-logo span { color: var(--bleu); }
-.header-badge {
-  background: var(--bleu);
-  color: white;
-  font-size: 11px;
-  font-weight: 700;
-  padding: 3px 10px;
-  border-radius: 20px;
+.header-logo{font-size:15px;font-weight:700;color:var(--texte)}
+.header-logo span{color:var(--bleu)}
+.header-right{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.header-badge{
+  background:var(--bleu);color:white;font-size:11px;font-weight:700;
+  padding:4px 10px;border-radius:20px;white-space:nowrap;
 }
+.btn-bloquer-header{
+  padding:8px 14px;background:var(--rouge);color:white;border:none;
+  border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;white-space:nowrap;
+  -webkit-tap-highlight-color:transparent;min-height:40px;
+}
+.btn-bloquer-header:active{opacity:0.85}
 
-.container { max-width: 900px; margin: 0 auto; padding: 24px 16px; }
+.container{max-width:800px;margin:0 auto;padding:16px 12px}
 
-.toast {
-  position: fixed; bottom: 24px; left: 50%;
-  transform: translateX(-50%);
-  padding: 12px 24px; border-radius: 40px;
-  font-size: 13px; z-index: 1000; display: none;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  padding:14px 24px;border-radius:40px;font-size:13px;z-index:1000;
+  display:none;box-shadow:0 8px 32px rgba(0,0,0,0.2);max-width:90vw;text-align:center;
 }
-.toast.show { display: block; }
-.toast.success { background: var(--vert); color: white; }
-.toast.error   { background: var(--rouge); color: white; }
-.toast.info    { background: var(--bleu); color: white; }
+.toast.show{display:block}
+.toast.success{background:var(--vert);color:white}
+.toast.error{background:var(--rouge);color:white}
+.toast.info{background:var(--bleu);color:white}
 
 /* ── FILTRES ── */
-.filtres {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 20px;
-  flex-wrap: wrap;
+.filtres{display:flex;gap:6px;margin-bottom:16px;flex-wrap:wrap}
+.filtre-btn{
+  padding:8px 14px;border:1px solid var(--border);border-radius:20px;
+  font-size:12px;font-weight:600;cursor:pointer;background:white;
+  color:var(--gris);font-family:'DM Sans',sans-serif;
+  -webkit-tap-highlight-color:transparent;min-height:36px;
 }
-.filtre-btn {
-  padding: 7px 16px;
-  border: 1px solid var(--border);
-  border-radius: 20px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  background: white;
-  color: var(--gris);
-  transition: all 0.15s;
-  font-family: 'DM Sans', sans-serif;
-}
-.filtre-btn.active { background: var(--bleu); color: white; border-color: var(--bleu); }
+.filtre-btn.active{background:var(--bleu);color:white;border-color:var(--bleu)}
 
 /* ── CARTE RDV ── */
-.rdv-card {
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 14px;
-  margin-bottom: 14px;
-  overflow: hidden;
-  transition: box-shadow 0.2s;
+.rdv-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;margin-bottom:12px;overflow:hidden;
 }
-.rdv-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.08); }
-.rdv-card.attente  { border-left: 4px solid var(--bleu); }
-.rdv-card.valide   { border-left: 4px solid var(--vert); }
-.rdv-card.refuse   { border-left: 4px solid var(--rouge); opacity: 0.7; }
-.rdv-card.contre   { border-left: 4px solid var(--orange); }
+.rdv-card.attente{border-left:4px solid var(--bleu)}
+.rdv-card.valide{border-left:4px solid var(--vert)}
+.rdv-card.refuse{border-left:4px solid var(--rouge);opacity:0.6}
+.rdv-card.contre{border-left:4px solid var(--orange)}
 
-.rdv-header {
-  padding: 16px 20px;
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 12px;
-}
-.rdv-info { flex: 1; }
-.rdv-nom { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
-.rdv-meta {
-  display: flex;
-  gap: 12px;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: 6px;
-}
-.rdv-tag {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 10px;
-  border-radius: 20px;
-  white-space: nowrap;
-}
-.tag-visio  { background: #dbeafe; color: #1e40af; }
-.tag-client { background: #fef3c7; color: #92400e; }
-.tag-recup  { background: #d1fae5; color: #065f46; }
-.tag-attente { background: #e0e7ff; color: #3730a3; }
-.tag-valide  { background: #d1fae5; color: #065f46; }
-.tag-refuse  { background: #fee2e2; color: #991b1b; }
-.tag-contre  { background: #ffedd5; color: #9a3412; }
+.rdv-header{padding:14px 16px;display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rdv-info{flex:1;min-width:0}
+.rdv-nom{font-size:15px;font-weight:700;margin-bottom:4px}
+.rdv-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.rdv-tag{font-size:10px;font-weight:600;padding:3px 9px;border-radius:16px;white-space:nowrap}
+.tag-visio{background:#dbeafe;color:#1e40af}
+.tag-client{background:#fef3c7;color:#92400e}
+.tag-recup{background:#d1fae5;color:#065f46}
+.tag-attente{background:#e0e7ff;color:#3730a3}
+.tag-valide{background:#d1fae5;color:#065f46}
+.tag-refuse{background:#fee2e2;color:#991b1b}
+.tag-contre{background:#ffedd5;color:#9a3412}
 
-.rdv-creneau {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--bleu);
-  margin-top: 4px;
-}
-.rdv-contact { font-size: 12px; color: var(--gris); margin-top: 2px; }
-.rdv-message {
-  font-size: 12px;
-  color: var(--gris);
-  font-style: italic;
-  margin-top: 4px;
-  background: #f8f9fa;
-  padding: 8px 12px;
-  border-radius: 6px;
+.rdv-creneau{font-size:13px;font-weight:600;color:var(--bleu);margin-top:6px}
+.rdv-contact{font-size:12px;color:var(--gris);margin-top:2px;word-break:break-all}
+.rdv-message{
+  font-size:12px;color:var(--gris);font-style:italic;
+  background:#f8f9fa;padding:8px 12px;border-radius:6px;margin-top:6px;
 }
 
-/* ── PANNEAU D'ACTIONS ── */
-.rdv-actions {
-  padding: 0 20px 16px;
-  display: none;
+/* ── ACTIONS ── */
+.rdv-toggle{
+  padding:12px 16px;font-size:13px;font-weight:600;
+  color:var(--bleu);cursor:pointer;border-top:1px solid var(--border);
+  text-align:center;-webkit-tap-highlight-color:transparent;
 }
-.rdv-actions.open { display: block; }
+.rdv-toggle:active{background:#f0f4ff}
+.rdv-actions-panel{padding:0 16px 16px;display:none}
+.rdv-actions-panel.open{display:block}
+.actions-btns{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.action-btn{
+  flex:1;min-width:90px;padding:12px 8px;border-radius:10px;border:none;
+  font-size:12px;font-weight:600;cursor:pointer;
+  font-family:'DM Sans',sans-serif;text-align:center;
+  -webkit-tap-highlight-color:transparent;min-height:44px;
+}
+.btn-valider{background:#d1fae5;color:#065f46}
+.btn-valider:active{background:var(--vert);color:white}
+.btn-refuser{background:#fee2e2;color:#991b1b}
+.btn-refuser:active{background:var(--rouge);color:white}
+.btn-proposer{background:#ffedd5;color:#9a3412}
+.btn-proposer:active{background:var(--orange);color:white}
 
-.actions-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-bottom: 12px;
+/* ── ZONES DETAIL ── */
+.zone-detail{display:none;background:#f8f9fa;border-radius:10px;padding:14px;margin-top:8px}
+.zone-detail.show{display:block}
+.zone-detail label{font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;display:block;margin-bottom:5px}
+.zone-input{
+  width:100%;padding:12px 14px;border:1px solid var(--border);
+  border-radius:8px;font-size:14px;font-family:'DM Sans',sans-serif;
+  outline:none;margin-bottom:8px;min-height:44px;
 }
-.action-btn {
-  padding: 10px;
-  border-radius: 10px;
-  border: none;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.15s;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-}
-.action-btn .emoji { font-size: 18px; }
-.btn-valider  { background: #d1fae5; color: #065f46; }
-.btn-valider:hover  { background: var(--vert); color: white; }
-.btn-refuser  { background: #fee2e2; color: #991b1b; }
-.btn-refuser:hover  { background: var(--rouge); color: white; }
-.btn-proposer { background: #ffedd5; color: #9a3412; }
-.btn-proposer:hover { background: var(--orange); color: white; }
+.zone-input:focus{border-color:var(--bleu)}
+textarea.zone-input{resize:vertical;min-height:70px}
 
-/* ── EXTENSIONS ── */
-.extensions {
-  background: #f8f9fa;
-  border-radius: 10px;
-  padding: 14px;
-  margin-bottom: 12px;
-  display: none;
+.ext-options{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ext-btn{
+  padding:8px 14px;border:1px solid var(--border);border-radius:8px;
+  font-size:12px;font-weight:600;cursor:pointer;background:white;
+  font-family:'DM Sans',sans-serif;min-height:36px;
+  -webkit-tap-highlight-color:transparent;
 }
-.extensions.show { display: block; }
-.extensions h4 { font-size: 12px; font-weight: 700; color: var(--gris); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 10px; }
-.ext-options { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
-.ext-btn {
-  padding: 6px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 12px;
-  font-weight: 600;
-  cursor: pointer;
-  background: white;
-  color: var(--texte);
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.15s;
-}
-.ext-btn.selected { background: var(--bleu); color: white; border-color: var(--bleu); }
-.ext-checkbox {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  cursor: pointer;
-  margin-top: 8px;
-}
-.ext-checkbox input { width: 16px; height: 16px; cursor: pointer; }
+.ext-btn.selected{background:var(--bleu);color:white;border-color:var(--bleu)}
 
-/* ── REFUS / PROPOSITION ── */
-.refus-zone, .proposer-zone {
-  display: none;
-  margin-bottom: 12px;
+.ext-checkbox{
+  display:flex;align-items:center;gap:8px;font-size:13px;
+  cursor:pointer;margin:8px 0;
 }
-.refus-zone.show, .proposer-zone.show { display: block; }
-.zone-input {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-  margin-bottom: 8px;
-}
-.zone-input:focus { border-color: var(--bleu); }
+.ext-checkbox input{width:18px;height:18px;cursor:pointer}
 
-.btn-confirmer {
-  padding: 10px 20px;
-  border-radius: 8px;
-  border: none;
-  font-size: 13px;
-  font-weight: 600;
-  cursor: pointer;
-  font-family: 'DM Sans', sans-serif;
-  transition: all 0.15s;
+.btn-confirmer{
+  padding:12px 20px;border-radius:8px;border:none;
+  font-size:13px;font-weight:600;cursor:pointer;color:white;
+  font-family:'DM Sans',sans-serif;min-height:44px;
+  -webkit-tap-highlight-color:transparent;
 }
-.btn-confirmer.vert   { background: var(--vert); color: white; }
-.btn-confirmer.rouge  { background: var(--rouge); color: white; }
-.btn-confirmer.orange { background: var(--orange); color: white; }
-.btn-confirmer:hover  { opacity: 0.85; }
+.btn-confirmer:active{opacity:0.85}
 
-/* ── TOGGLE ── */
-.rdv-toggle {
-  padding: 10px 20px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--bleu);
-  cursor: pointer;
-  border-top: 1px solid var(--border);
-  text-align: center;
-  transition: background 0.15s;
-}
-.rdv-toggle:hover { background: #f0f4ff; }
+.empty{text-align:center;padding:48px 20px;color:var(--gris);font-size:14px}
+.empty-icon{font-size:40px;margin-bottom:12px}
 
-.empty {
-  text-align: center;
-  padding: 60px 20px;
-  color: var(--gris);
-  font-size: 14px;
+/* ── MODAL ── */
+.modal-overlay{
+  display:none;position:fixed;top:0;left:0;width:100%;height:100%;
+  background:rgba(0,0,0,0.5);z-index:1000;
+  align-items:center;justify-content:center;padding:16px;
 }
-.empty .icon { font-size: 48px; margin-bottom: 16px; }
+.modal-overlay.show{display:flex}
+.modal-box{
+  background:white;border-radius:14px;padding:24px;
+  width:100%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.2);
+  max-height:90vh;overflow-y:auto;
+}
+.modal-title{font-size:16px;font-weight:700;margin-bottom:4px}
+.modal-sub{font-size:12px;color:var(--gris);margin-bottom:18px}
+.modal-label{font-size:11px;font-weight:700;color:var(--gris);text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px}
+.modal-input{
+  width:100%;padding:12px 14px;border:1px solid var(--border);
+  border-radius:8px;font-size:14px;outline:none;
+  font-family:'DM Sans',sans-serif;margin-bottom:12px;min-height:44px;
+}
+.modal-input:focus{border-color:var(--bleu)}
+.modal-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+@media(max-width:400px){.modal-row{grid-template-columns:1fr}}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.modal-btn{
+  padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;
+  cursor:pointer;font-family:'DM Sans',sans-serif;min-height:44px;
+  -webkit-tap-highlight-color:transparent;
+}
+.modal-btn-cancel{border:1px solid var(--border);background:white;color:var(--gris)}
+.modal-btn-danger{border:none;background:var(--rouge);color:white}
+.raccourcis{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.raccourci-btn{
+  padding:8px 12px;border:1px solid var(--border);border-radius:8px;
+  font-size:12px;font-weight:600;cursor:pointer;background:white;
+  font-family:'DM Sans',sans-serif;min-height:36px;
+  -webkit-tap-highlight-color:transparent;
+}
+.raccourci-btn:active{background:var(--bleu);color:white;border-color:var(--bleu)}
 
-@media (max-width: 480px) {
-  .actions-grid { grid-template-columns: 1fr; }
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  body{padding-bottom:env(safe-area-inset-bottom)}
 }
-.raccourci-btn{padding:6px 12px;border:1px solid #e5e7eb;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;background:white;color:#1a1a2e;font-family:"DM Sans",sans-serif;transition:all 0.15s;}.raccourci-btn:hover{background:#1a73e8;color:white;border-color:#1a73e8;}
 </style>
 </head>
 <body>
 
 <div class="header">
-  <div class="header-logo"><span>POLYZEN</span> RDV — Dashboard</div>
-  <div style="display:flex;gap:10px;align-items:center">
-    <button onclick="ouvrirModalBloquer()" style="padding:8px 16px;background:#E74C3C;color:white;border:none;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">
-      🔒 Bloquer un créneau
-    </button>
+  <div class="header-logo"><span>POLYZEN</span> RDV</div>
+  <div class="header-right">
+    <button class="btn-bloquer-header" onclick="ouvrirModalBloquer()">Bloquer un creneau</button>
     <div class="header-badge" id="badge-attente">0 en attente</div>
   </div>
 </div>
 
-<!-- ── MODAL BLOQUER CRÉNEAU ── -->
-<div id="modal-bloquer" style="display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:1000;align-items:center;justify-content:center">
-  <div style="background:white;border-radius:14px;padding:28px;width:90%;max-width:440px;box-shadow:0 8px 40px rgba(0,0,0,0.2)">
-    <div style="font-size:16px;font-weight:700;margin-bottom:6px;color:#1a1a2e">🔒 Bloquer un créneau</div>
-    <div style="font-size:12px;color:#6b7280;margin-bottom:20px">Crée un événement dans ton agenda Polyzen pour bloquer cette plage.</div>
-
-    <div style="margin-bottom:14px">
-      <label style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Raison (optionnelle)</label>
-      <input type="text" id="bloquer-raison" placeholder="Ex: Livraison client, Déplacement, Perso..."
-        style="width:100%;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif">
+<!-- MODAL BLOQUER -->
+<div class="modal-overlay" id="modal-bloquer">
+  <div class="modal-box">
+    <div class="modal-title">Bloquer un creneau</div>
+    <div class="modal-sub">Cree un evenement dans l'agenda Polyzen</div>
+    <label class="modal-label">Raison (optionnelle)</label>
+    <input type="text" class="modal-input" id="bloquer-raison" placeholder="Ex: Livraison, Deplacement...">
+    <div class="modal-row">
+      <div><label class="modal-label">Debut</label><input type="datetime-local" class="modal-input" id="bloquer-debut"></div>
+      <div><label class="modal-label">Fin</label><input type="datetime-local" class="modal-input" id="bloquer-fin"></div>
     </div>
-
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px">
-      <div>
-        <label style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Début</label>
-        <input type="datetime-local" id="bloquer-debut"
-          style="width:100%;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif">
-      </div>
-      <div>
-        <label style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:6px">Fin</label>
-        <input type="datetime-local" id="bloquer-fin"
-          style="width:100%;padding:10px 14px;border:1px solid #e5e7eb;border-radius:8px;font-size:13px;outline:none;font-family:'DM Sans',sans-serif">
-      </div>
+    <label class="modal-label">Duree rapide</label>
+    <div class="raccourcis">
+      <button class="raccourci-btn" onclick="dureeRapide(30)">30 min</button>
+      <button class="raccourci-btn" onclick="dureeRapide(60)">1h</button>
+      <button class="raccourci-btn" onclick="dureeRapide(90)">1h30</button>
+      <button class="raccourci-btn" onclick="dureeRapide(120)">2h</button>
+      <button class="raccourci-btn" onclick="dureeRapide(180)">3h</button>
+      <button class="raccourci-btn" onclick="dureeRapide(480)">Journee</button>
     </div>
-
-    <!-- Raccourcis durée -->
-    <div style="margin-bottom:20px">
-      <label style="font-size:11px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:0.5px;display:block;margin-bottom:8px">Durée rapide</label>
-      <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button onclick="dureeRapide(30)"  class="raccourci-btn">30 min</button>
-        <button onclick="dureeRapide(60)"  class="raccourci-btn">1h</button>
-        <button onclick="dureeRapide(90)"  class="raccourci-btn">1h30</button>
-        <button onclick="dureeRapide(120)" class="raccourci-btn">2h</button>
-        <button onclick="dureeRapide(180)" class="raccourci-btn">3h</button>
-        <button onclick="dureeRapide(480)" class="raccourci-btn">Journée</button>
-      </div>
-    </div>
-
-    <div style="display:flex;gap:8px;justify-content:flex-end">
-      <button onclick="fermerModalBloquer()"
-        style="padding:10px 18px;border-radius:8px;border:1px solid #e5e7eb;background:white;color:#6b7280;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">
-        Annuler
-      </button>
-      <button onclick="confirmerBloquer()"
-        style="padding:10px 18px;border-radius:8px;border:none;background:#E74C3C;color:white;font-size:13px;font-weight:600;cursor:pointer;font-family:'DM Sans',sans-serif">
-        🔒 Bloquer ce créneau
-      </button>
+    <div class="modal-actions">
+      <button class="modal-btn modal-btn-cancel" onclick="fermerModalBloquer()">Annuler</button>
+      <button class="modal-btn modal-btn-danger" onclick="confirmerBloquer()">Bloquer</button>
     </div>
   </div>
 </div>
 
 <div class="container">
   <div id="toast" class="toast"></div>
-
   <div class="filtres">
-    <button class="filtre-btn active" onclick="filtrer('tous', this)">Tous</button>
-    <button class="filtre-btn" onclick="filtrer('En attente', this)">⏳ En attente</button>
-    <button class="filtre-btn" onclick="filtrer('Validé', this)">✅ Validés</button>
-    <button class="filtre-btn" onclick="filtrer('Contre-proposition', this)">🔄 Contre-prop.</button>
-    <button class="filtre-btn" onclick="filtrer('Refusé', this)">❌ Refusés</button>
+    <button class="filtre-btn active" onclick="filtrer('tous',this)">Tous</button>
+    <button class="filtre-btn" onclick="filtrer('En attente',this)">En attente</button>
+    <button class="filtre-btn" onclick="filtrer('Valide',this)">Valides</button>
+    <button class="filtre-btn" onclick="filtrer('Contre-proposition',this)">Contre-prop.</button>
+    <button class="filtre-btn" onclick="filtrer('Refuse',this)">Refuses</button>
   </div>
-
-  <div id="rdv-list">
-    <div class="empty"><div class="icon">📅</div>Chargement des demandes...</div>
-  </div>
+  <div id="rdv-list"><div class="empty"><div class="empty-icon">&#x1F4C5;</div>Chargement...</div></div>
 </div>
 
 <script>
 var APP_URL = '<?!= ScriptApp.getService().getUrl() ?>';
 var toutesLesDemandes = [];
 var filtreCourant = 'tous';
+var extensionSel = {};
 
-var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var MOIS = ['janvier','fevrier','mars','avril','mai','juin','juillet','aout','septembre','octobre','novembre','decembre'];
 
 function toast(msg, type) {
   var t = document.getElementById('toast');
@@ -362,10 +265,14 @@ function toast(msg, type) {
 
 function formatCreneau(ts, label) {
   if (ts) {
-    var d = new Date(ts);
-    var jours = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-    return jours[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] +
-           ' à ' + String(d.getHours()).padStart(2,'0') + 'h' + String(d.getMinutes()).padStart(2,'0');
+    try {
+      var d = new Date(ts);
+      if (!isNaN(d.getTime())) {
+        var jours = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
+        return jours[d.getDay()] + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] +
+               ' a ' + String(d.getHours()).padStart(2,'0') + 'h' + String(d.getMinutes()).padStart(2,'0');
+      }
+    } catch(e) {}
   }
   return label || '—';
 }
@@ -373,12 +280,9 @@ function formatCreneau(ts, label) {
 function chargerDemandes() {
   fetch(APP_URL, { method: 'POST', body: JSON.stringify({ action: 'getDemandes' }) })
   .then(function(r) { return r.json(); })
-  .then(function(data) {
-    toutesLesDemandes = data;
-    renderDemandes();
-  })
+  .then(function(data) { toutesLesDemandes = data; renderDemandes(); })
   .catch(function() {
-    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="icon">⚠️</div>Erreur de chargement</div>';
+    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="empty-icon">&#x26A0;&#xFE0F;</div>Erreur de chargement</div>';
   });
 }
 
@@ -392,239 +296,181 @@ function filtrer(statut, btn) {
 function renderDemandes() {
   var data = toutesLesDemandes;
   if (!data || data.length <= 1) {
-    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="icon">📅</div>Aucune demande pour le moment</div>';
+    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="empty-icon">&#x1F4C5;</div>Aucune demande</div>';
     return;
   }
-
   var rows = data.slice(1).filter(function(r) {
-    return filtreCourant === 'tous' || r[10] === filtreCourant;
-  }).reverse(); // Plus récents en premier
+    return filtreCourant === 'tous' || String(r[10]) === filtreCourant;
+  }).reverse();
 
-  var enAttente = data.slice(1).filter(function(r) { return r[10] === 'En attente'; }).length;
+  var enAttente = data.slice(1).filter(function(r) { return String(r[10]) === 'En attente'; }).length;
   document.getElementById('badge-attente').textContent = enAttente + ' en attente';
 
   if (!rows.length) {
-    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="icon">✨</div>Aucune demande dans cette catégorie</div>';
+    document.getElementById('rdv-list').innerHTML = '<div class="empty"><div class="empty-icon">&#x2728;</div>Aucune demande ici</div>';
     return;
   }
 
-  var TYPE_LABELS = { visio: '🖥️ Visio', client: '🚗 Chez vous', recup: '📦 Récupération' };
-  var TAG_CLASS   = { visio: 'tag-visio', client: 'tag-client', recup: 'tag-recup' };
-  var STATUT_CLASS = { 'En attente': 'attente', 'Validé': 'valide', 'Refusé': 'refuse', 'Contre-proposition': 'contre' };
-  var STATUT_TAG   = { 'En attente': 'tag-attente', 'Validé': 'tag-valide', 'Refusé': 'tag-refuse', 'Contre-proposition': 'tag-contre' };
+  var TYPE_L = { visio:'Visio', client:'Chez le client', recup:'Recuperation / Depot' };
+  var TAG_T  = { visio:'tag-visio', client:'tag-client', recup:'tag-recup' };
+  var STAT_C = { 'En attente':'attente', 'Valide':'valide', 'Refuse':'refuse', 'Contre-proposition':'contre' };
+  var STAT_T = { 'En attente':'tag-attente', 'Valide':'tag-valide', 'Refuse':'tag-refuse', 'Contre-proposition':'tag-contre' };
 
   var html = '';
-  rows.forEach(function(r, idx) {
-    var realIdx = data.indexOf(r);
-    var statut  = r[10] || 'En attente';
-    var type    = r[5]  || '';
-    var estActif = statut === 'En attente' || statut === 'Contre-proposition';
+  rows.forEach(function(r) {
+    var ri = data.indexOf(r);
+    var st = String(r[10] || 'En attente');
+    var ty = String(r[5] || '');
+    var actif = st === 'En attente' || st === 'Contre-proposition';
 
-    html += '<div class="rdv-card ' + (STATUT_CLASS[statut] || 'attente') + '" id="card-' + realIdx + '">';
-    html += '<div class="rdv-header">';
-    html += '<div class="rdv-info">';
-    html += '<div class="rdv-nom">' + (r[2] || '—') + '</div>';
+    html += '<div class="rdv-card ' + (STAT_C[st]||'attente') + '">';
+    html += '<div class="rdv-header"><div class="rdv-info">';
+    html += '<div class="rdv-nom">' + (r[2]||'—') + '</div>';
     html += '<div class="rdv-meta">';
-    html += '<span class="rdv-tag ' + (TAG_CLASS[type] || '') + '">' + (TYPE_LABELS[type] || type) + '</span>';
-    html += '<span class="rdv-tag ' + (STATUT_TAG[statut] || '') + '">' + statut + '</span>';
+    html += '<span class="rdv-tag ' + (TAG_T[ty]||'') + '">' + (TYPE_L[ty]||ty) + '</span>';
+    html += '<span class="rdv-tag ' + (STAT_T[st]||'') + '">' + st + '</span>';
     html += '</div>';
-    html += '<div class="rdv-creneau">📅 ' + formatCreneau(r[6], r[7]) + '</div>';
-    html += '<div class="rdv-contact">✉️ ' + (r[3]||'') + (r[4] ? ' • 📞 ' + r[4] : '') + '</div>';
-    if (r[8]) html += '<div class="rdv-contact">📍 ' + r[8] + '</div>';
+    html += '<div class="rdv-creneau">' + formatCreneau(r[6], r[7]) + '</div>';
+    html += '<div class="rdv-contact">' + (r[3]||'') + (r[4] ? ' - ' + r[4] : '') + '</div>';
+    if (r[8]) html += '<div class="rdv-contact">Adresse : ' + r[8] + '</div>';
     if (r[9]) html += '<div class="rdv-message">"' + r[9] + '"</div>';
     html += '</div>';
-    html += '<div style="font-size:11px;color:var(--gris);white-space:nowrap">' + (r[1]||'') + '</div>';
+    html += '<div style="font-size:10px;color:var(--gris);white-space:nowrap">' + (r[1]||'') + '</div>';
     html += '</div>';
 
-    if (estActif) {
-      html += '<div class="rdv-toggle" onclick="toggleActions(' + realIdx + ')">⚙️ Gérer ce RDV ▾</div>';
-      html += '<div class="rdv-actions" id="actions-' + realIdx + '">';
-
-      // Boutons principaux
-      html += '<div class="actions-grid">';
-      html += '<button class="action-btn btn-valider" onclick="ouvrirValider(' + realIdx + ')">';
-      html += '<span class="emoji">✅</span>Valider</button>';
-      html += '<button class="action-btn btn-refuser" onclick="ouvrirRefuser(' + realIdx + ')">';
-      html += '<span class="emoji">❌</span>Refuser</button>';
-      html += '<button class="action-btn btn-proposer" onclick="ouvrirProposer(' + realIdx + ')">';
-      html += '<span class="emoji">🔄</span>Autre créneau</button>';
+    if (actif) {
+      html += '<div class="rdv-toggle" onclick="togglePanel(' + ri + ')">Gerer ce RDV</div>';
+      html += '<div class="rdv-actions-panel" id="panel-' + ri + '">';
+      html += '<div class="actions-btns">';
+      html += '<button class="action-btn btn-valider" onclick="ouvrirZone(' + ri + ',\'val\')">Valider</button>';
+      html += '<button class="action-btn btn-refuser" onclick="ouvrirZone(' + ri + ',\'ref\')">Refuser</button>';
+      html += '<button class="action-btn btn-proposer" onclick="ouvrirZone(' + ri + ',\'prop\')">Autre creneau</button>';
       html += '</div>';
 
-      // Zone validation avec extensions
-      html += '<div class="extensions" id="ext-' + realIdx + '">';
-      html += '<h4>⏱ Extension de durée</h4>';
+      // Zone validation
+      html += '<div class="zone-detail" id="z-val-' + ri + '">';
+      html += '<label>Extension de duree</label>';
       html += '<div class="ext-options">';
-      html += '<button class="ext-btn" onclick="toggleExt(' + realIdx + ', 0)" id="ext-0-' + realIdx + '">Durée standard</button>';
-      html += '<button class="ext-btn" onclick="toggleExt(' + realIdx + ', 10)" id="ext-10-' + realIdx + '">+10 min</button>';
-      html += '<button class="ext-btn" onclick="toggleExt(' + realIdx + ', 30)" id="ext-30-' + realIdx + '">+30 min</button>';
-      html += '<button class="ext-btn" onclick="toggleExt(' + realIdx + ', 60)" id="ext-60-' + realIdx + '">+1 heure</button>';
+      html += '<button class="ext-btn selected" onclick="selExt(' + ri + ',0,this)">Standard</button>';
+      html += '<button class="ext-btn" onclick="selExt(' + ri + ',10,this)">+10 min</button>';
+      html += '<button class="ext-btn" onclick="selExt(' + ri + ',30,this)">+30 min</button>';
+      html += '<button class="ext-btn" onclick="selExt(' + ri + ',60,this)">+1h</button>';
       html += '</div>';
-      html += '<label class="ext-checkbox"><input type="checkbox" id="bloquer-' + realIdx + '"> Bloquer le créneau suivant (30 min tampon)</label>';
-      html += '<br><button class="btn-confirmer vert" style="margin-top:10px" onclick="confirmerValidation(' + realIdx + ')">✅ Confirmer le RDV</button>';
+      html += '<label class="ext-checkbox"><input type="checkbox" id="bloq-' + ri + '"> Bloquer 30 min apres</label>';
+      html += '<button class="btn-confirmer" style="background:var(--vert)" onclick="doValider(' + ri + ')">Confirmer le RDV</button>';
       html += '</div>';
 
       // Zone refus
-      html += '<div class="refus-zone" id="refus-' + realIdx + '">';
-      html += '<textarea class="zone-input" id="msg-refus-' + realIdx + '" placeholder="Message pour le client (optionnel)..." rows="3"></textarea>';
-      html += '<button class="btn-confirmer rouge" onclick="confirmerRefus(' + realIdx + ')">❌ Confirmer le refus</button>';
+      html += '<div class="zone-detail" id="z-ref-' + ri + '">';
+      html += '<label>Message (optionnel)</label>';
+      html += '<textarea class="zone-input" id="msg-ref-' + ri + '" rows="2" placeholder="Raison du refus..."></textarea>';
+      html += '<button class="btn-confirmer" style="background:var(--rouge)" onclick="doRefuser(' + ri + ')">Confirmer le refus</button>';
       html += '</div>';
 
       // Zone proposition
-      html += '<div class="proposer-zone" id="prop-' + realIdx + '">';
-      html += '<input type="datetime-local" class="zone-input" id="prop-dt-' + realIdx + '">';
-      html += '<textarea class="zone-input" id="msg-prop-' + realIdx + '" placeholder="Message accompagnant la proposition..." rows="2"></textarea>';
-      html += '<button class="btn-confirmer orange" onclick="confirmerProposition(' + realIdx + ')">🔄 Envoyer la proposition</button>';
+      html += '<div class="zone-detail" id="z-prop-' + ri + '">';
+      html += '<label>Nouveau creneau</label>';
+      html += '<input type="datetime-local" class="zone-input" id="dt-prop-' + ri + '">';
+      html += '<label>Message (optionnel)</label>';
+      html += '<textarea class="zone-input" id="msg-prop-' + ri + '" rows="2" placeholder="Message..."></textarea>';
+      html += '<button class="btn-confirmer" style="background:var(--orange)" onclick="doProposer(' + ri + ')">Envoyer la proposition</button>';
       html += '</div>';
 
-      html += '</div>'; // rdv-actions
+      html += '</div>';
     }
-
-    html += '</div>'; // rdv-card
+    html += '</div>';
   });
-
   document.getElementById('rdv-list').innerHTML = html;
+}
 
-  // Sélectionner "durée standard" par défaut
-  document.querySelectorAll('[id^="ext-0-"]').forEach(function(btn) {
-    btn.classList.add('selected');
+function togglePanel(i) {
+  var el = document.getElementById('panel-' + i);
+  if (el) el.classList.toggle('open');
+}
+function ouvrirZone(i, z) {
+  ['val','ref','prop'].forEach(function(t) {
+    var el = document.getElementById('z-' + t + '-' + i);
+    if (el) el.className = 'zone-detail' + (t === z ? ' show' : '');
   });
 }
-
-// ── GESTION DES PANNEAUX ──
-var extensionSelectionnee = {};
-
-function toggleActions(idx) {
-  var el = document.getElementById('actions-' + idx);
-  el.classList.toggle('open');
+function selExt(i, min, btn) {
+  extensionSel[i] = min;
+  btn.parentElement.querySelectorAll('.ext-btn').forEach(function(b) { b.classList.remove('selected'); });
+  btn.classList.add('selected');
+}
+function doValider(i) {
+  var ext = extensionSel[i] || 0;
+  var bloq = document.getElementById('bloq-' + i);
+  var row = toutesLesDemandes[i];
+  if (!row[6]) { toast('Creneau manquant', 'error'); return; }
+  envoyerAction(i, 'valider', { extension: ext, bloquerSuivant: bloq ? bloq.checked : false }, 'RDV valide et confirmation envoyee !');
+}
+function doRefuser(i) {
+  var msg = document.getElementById('msg-ref-' + i);
+  envoyerAction(i, 'refuser', { message: msg ? msg.value.trim() : '' }, 'Refus envoye au client');
+}
+function doProposer(i) {
+  var dt = document.getElementById('dt-prop-' + i);
+  var msg = document.getElementById('msg-prop-' + i);
+  if (!dt || !dt.value) { toast('Choisissez une date', 'error'); return; }
+  envoyerAction(i, 'proposer', { creneauPropose: dt.value, message: msg ? msg.value.trim() : '' }, 'Proposition envoyee !');
 }
 
-function fermerZones(idx) {
-  document.getElementById('ext-'   + idx).classList.remove('show');
-  document.getElementById('refus-' + idx).classList.remove('show');
-  document.getElementById('prop-'  + idx).classList.remove('show');
-}
-
-function ouvrirValider(idx) {
-  fermerZones(idx);
-  if (!document.getElementById('actions-' + idx).classList.contains('open')) {
-    document.getElementById('actions-' + idx).classList.add('open');
-  }
-  document.getElementById('ext-' + idx).classList.add('show');
-}
-
-function ouvrirRefuser(idx) {
-  fermerZones(idx);
-  document.getElementById('actions-' + idx).classList.add('open');
-  document.getElementById('refus-' + idx).classList.add('show');
-}
-
-function ouvrirProposer(idx) {
-  fermerZones(idx);
-  document.getElementById('actions-' + idx).classList.add('open');
-  document.getElementById('prop-' + idx).classList.add('show');
-}
-
-function toggleExt(idx, minutes) {
-  extensionSelectionnee[idx] = minutes;
-  [0, 10, 30, 60].forEach(function(m) {
-    var btn = document.getElementById('ext-' + m + '-' + idx);
-    if (btn) btn.className = 'ext-btn' + (m === minutes ? ' selected' : '');
-  });
-}
-
-// ── ACTIONS ──
-function confirmerValidation(idx) {
-  var extension    = extensionSelectionnee[idx] || 0;
-  var bloquer      = document.getElementById('bloquer-' + idx).checked;
-  var row          = toutesLesDemandes[idx];
-  var creneauTs    = row[6];
-  var creneauProp  = document.getElementById('prop-dt-' + idx) ? document.getElementById('prop-dt-' + idx).value : '';
-
-  if (!creneauTs && !creneauProp) {
-    toast('Créneau manquant — utilisez "Proposer un autre créneau"', 'error');
-    return;
-  }
-
-  envoyerAction(idx, 'valider', {
-    extension:      extension,
-    bloquerSuivant: bloquer,
-    creneauPropose: creneauProp || null
-  }, '✅ RDV validé et confirmation envoyée !');
-}
-
-function confirmerRefus(idx) {
-  var msg = document.getElementById('msg-refus-' + idx).value.trim();
-  envoyerAction(idx, 'refuser', { message: msg }, '❌ Refus envoyé au client');
-}
-
-function confirmerProposition(idx) {
-  var dt  = document.getElementById('prop-dt-' + idx).value;
-  var msg = document.getElementById('msg-prop-' + idx).value.trim();
-  if (!dt) { toast('Choisissez une date et heure', 'error'); return; }
-  envoyerAction(idx, 'proposer', { creneauPropose: dt, message: msg }, '🔄 Proposition envoyée au client !');
-}
-
-function envoyerAction(rowIndex, traitement, options, msgSucces) {
+function envoyerAction(ri, traitement, options, msgOk) {
+  toast('Envoi en cours...', 'info');
   fetch(APP_URL, {
     method: 'POST',
-    body: JSON.stringify({ action: 'traiter', rowIndex: rowIndex, traitement: traitement, options: options })
+    body: JSON.stringify({ action: 'traiter', rowIndex: ri, traitement: traitement, options: options })
   })
   .then(function(r) { return r.json(); })
   .then(function(res) {
-    if (res.ok) {
-      toast(msgSucces, 'success');
-      setTimeout(chargerDemandes, 1000);
-    } else {
-      toast('Erreur : ' + (res.erreur || 'Réessayez'), 'error');
-    }
+    if (res.ok) { toast(msgOk, 'success'); setTimeout(chargerDemandes, 1000); }
+    else toast('Erreur : ' + (res.erreur || ''), 'error');
   })
-  .catch(function() { toast('Erreur réseau', 'error'); });
+  .catch(function() { toast('Erreur reseau', 'error'); });
 }
 
-// Chargement initial
-// ── MODAL BLOQUER CRÉNEAU ──
+// ── MODAL BLOQUER ──
 function ouvrirModalBloquer() {
   var now = new Date();
   now.setMinutes(Math.ceil(now.getMinutes()/30)*30, 0, 0);
-  var fin = new Date(now.getTime() + 60*60*1000);
-  document.getElementById("bloquer-debut").value = toLocalDateTimeInput(now);
-  document.getElementById("bloquer-fin").value   = toLocalDateTimeInput(fin);
-  document.getElementById("bloquer-raison").value = "";
-  document.getElementById("modal-bloquer").style.display = "flex";
+  var fin = new Date(now.getTime() + 3600000);
+  document.getElementById('bloquer-debut').value = dtInput(now);
+  document.getElementById('bloquer-fin').value = dtInput(fin);
+  document.getElementById('bloquer-raison').value = '';
+  document.getElementById('modal-bloquer').classList.add('show');
 }
-function fermerModalBloquer() {
-  document.getElementById("modal-bloquer").style.display = "none";
+function fermerModalBloquer() { document.getElementById('modal-bloquer').classList.remove('show'); }
+function dtInput(d) {
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0') + 'T' + String(d.getHours()).padStart(2,'0') + ':' + String(d.getMinutes()).padStart(2,'0');
 }
-function toLocalDateTimeInput(d) {
-  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0") + "T" + String(d.getHours()).padStart(2,"0") + ":" + String(d.getMinutes()).padStart(2,"0");
-}
-function dureeRapide(minutes) {
-  var debut = document.getElementById("bloquer-debut").value;
-  if (!debut) return;
-  var d = new Date(debut);
-  d.setMinutes(d.getMinutes() + minutes);
-  document.getElementById("bloquer-fin").value = toLocalDateTimeInput(d);
+function dureeRapide(min) {
+  var d = document.getElementById('bloquer-debut').value;
+  if (!d) return;
+  var dt = new Date(d);
+  dt.setMinutes(dt.getMinutes() + min);
+  document.getElementById('bloquer-fin').value = dtInput(dt);
 }
 function confirmerBloquer() {
-  var debut  = document.getElementById("bloquer-debut").value;
-  var fin    = document.getElementById("bloquer-fin").value;
-  var raison = document.getElementById("bloquer-raison").value.trim() || "Indisponible";
-  if (!debut || !fin) { toast("Remplis les heures de début et fin", "error"); return; }
-  if (new Date(fin) <= new Date(debut)) { toast("La fin doit être après le début", "error"); return; }
+  var debut = document.getElementById('bloquer-debut').value;
+  var fin = document.getElementById('bloquer-fin').value;
+  var raison = document.getElementById('bloquer-raison').value.trim() || 'Indisponible';
+  if (!debut || !fin) { toast('Remplis debut et fin', 'error'); return; }
+  if (new Date(fin) <= new Date(debut)) { toast('Fin doit etre apres debut', 'error'); return; }
   fermerModalBloquer();
   fetch(APP_URL, {
-    method: "POST",
-    body: JSON.stringify({ action: "bloquerCreneau", debut: debut, fin: fin, raison: raison })
+    method: 'POST',
+    body: JSON.stringify({ action: 'bloquerCreneau', debut: debut, fin: fin, raison: raison })
   })
   .then(function(r) { return r.json(); })
   .then(function(res) {
-    if (res.ok) toast("🔒 Créneau bloqué : " + res.label, "success");
-    else toast("Erreur : " + (res.erreur || "Réessayez"), "error");
+    if (res.ok) toast('Creneau bloque : ' + res.label, 'success');
+    else toast('Erreur : ' + (res.erreur || ''), 'error');
   })
-  .catch(function() { toast("Erreur réseau", "error"); });
+  .catch(function() { toast('Erreur reseau', 'error'); });
 }
+
 chargerDemandes();
-// Rafraîchissement toutes les 2 minutes
 setInterval(chargerDemandes, 120000);
 </script>
 </body>

@@ -2,380 +2,283 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <title>Prendre RDV — POLYZEN 3D</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bleu:    #1a73e8;
+  --bleu:      #1a73e8;
   --bleu-dark: #0d47a1;
-  --vert:    #0F9D58;
-  --orange:  #E67E22;
-  --rouge:   #E74C3C;
-  --bg:      #f0f4ff;
-  --card:    #ffffff;
-  --texte:   #1a1a2e;
-  --gris:    #6b7280;
-  --border:  #e5e7eb;
-  --radius:  16px;
+  --bleu-light:#e8f0fe;
+  --vert:      #0F9D58;
+  --vert-light:#d1fae5;
+  --orange:    #E67E22;
+  --rouge:     #E74C3C;
+  --bg:        #f0f4ff;
+  --card:      #ffffff;
+  --texte:     #1a1a2e;
+  --gris:      #6b7280;
+  --gris-light:#9ca3af;
+  --border:    #e5e7eb;
+  --radius:    16px;
+  --shadow:    0 4px 24px rgba(0,0,0,0.08);
 }
-* { box-sizing: border-box; margin: 0; padding: 0; }
-body {
-  font-family: 'DM Sans', sans-serif;
-  background: var(--bg);
-  color: var(--texte);
-  min-height: 100vh;
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{
+  font-family:'DM Sans',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--texte);
+  min-height:100vh;
+  min-height:100dvh;
+  -webkit-font-smoothing:antialiased;
 }
 
 /* ── HERO ── */
-.hero {
-  background: linear-gradient(135deg, var(--bleu-dark) 0%, var(--bleu) 60%, #4fc3f7 100%);
-  padding: 48px 24px 80px;
-  text-align: center;
-  position: relative;
-  overflow: hidden;
+.hero{
+  background:linear-gradient(135deg,var(--bleu-dark) 0%,var(--bleu) 60%,#4fc3f7 100%);
+  padding:40px 20px 72px;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
 }
-.hero::before {
-  content: '';
-  position: absolute;
-  width: 400px; height: 400px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.05);
-  top: -100px; right: -80px;
+.hero::before{
+  content:'';position:absolute;
+  width:300px;height:300px;border-radius:50%;
+  background:rgba(255,255,255,0.06);
+  top:-80px;right:-60px;
 }
-.hero::after {
-  content: '';
-  position: absolute;
-  width: 200px; height: 200px;
-  border-radius: 50%;
-  background: rgba(255,255,255,0.07);
-  bottom: 20px; left: -40px;
+.hero-logo{
+  font-family:'DM Serif Display',serif;
+  font-size:11px;letter-spacing:4px;
+  color:rgba(255,255,255,0.6);
+  text-transform:uppercase;margin-bottom:14px;
 }
-.hero-logo {
-  font-family: 'DM Serif Display', serif;
-  font-size: 13px;
-  letter-spacing: 4px;
-  color: rgba(255,255,255,0.7);
-  text-transform: uppercase;
-  margin-bottom: 16px;
+.hero h1{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(24px,6vw,40px);
+  color:white;line-height:1.2;margin-bottom:10px;
 }
-.hero h1 {
-  font-family: 'DM Serif Display', serif;
-  font-size: clamp(28px, 5vw, 44px);
-  color: white;
-  line-height: 1.2;
-  margin-bottom: 12px;
-}
-.hero p {
-  color: rgba(255,255,255,0.8);
-  font-size: 15px;
-  max-width: 400px;
-  margin: 0 auto;
-  line-height: 1.6;
+.hero p{
+  color:rgba(255,255,255,0.75);
+  font-size:14px;max-width:340px;margin:0 auto;line-height:1.5;
 }
 
 /* ── CONTAINER ── */
-.container {
-  max-width: 680px;
-  margin: -40px auto 60px;
-  padding: 0 16px;
-  position: relative;
-  z-index: 10;
+.container{
+  max-width:560px;
+  margin:-36px auto 80px;
+  padding:0 12px;
+  position:relative;z-index:10;
 }
 
-/* ── ÉTAPES ── */
-.step-indicator {
-  display: flex;
-  gap: 8px;
-  margin-bottom: 24px;
-  justify-content: center;
-}
-.step-dot {
-  width: 8px; height: 8px;
-  border-radius: 50%;
-  background: var(--border);
-  transition: all 0.3s;
-}
-.step-dot.active { background: var(--bleu); width: 24px; border-radius: 4px; }
-.step-dot.done   { background: var(--vert); }
+/* ── ETAPES ── */
+.step-indicator{display:flex;gap:6px;margin-bottom:20px;justify-content:center}
+.step-dot{width:8px;height:8px;border-radius:50%;background:var(--border);transition:all .3s}
+.step-dot.active{background:var(--bleu);width:24px;border-radius:4px}
+.step-dot.done{background:var(--vert)}
 
 /* ── CARTE ── */
-.card {
-  background: var(--card);
-  border-radius: var(--radius);
-  box-shadow: 0 4px 24px rgba(0,0,0,0.08);
-  overflow: hidden;
+.card{
+  background:var(--card);border-radius:var(--radius);
+  box-shadow:var(--shadow);overflow:hidden;
 }
-.card-header {
-  padding: 24px 28px 20px;
-  border-bottom: 1px solid var(--border);
+.card-header{padding:20px 20px 16px;border-bottom:1px solid var(--border)}
+.card-header h2{
+  font-family:'DM Serif Display',serif;
+  font-size:19px;color:var(--texte);margin-bottom:3px;
 }
-.card-header h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 20px;
-  color: var(--texte);
-  margin-bottom: 4px;
-}
-.card-header p { color: var(--gris); font-size: 13px; }
-.card-body { padding: 24px 28px; }
+.card-header p{color:var(--gris);font-size:13px}
+.card-body{padding:20px}
 
-/* ── TYPES DE RDV ── */
-.rdv-types {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
+/* ── TYPES RDV — grosses cartes tactiles ── */
+.rdv-types{display:flex;flex-direction:column;gap:10px}
+.rdv-type{
+  border:2px solid var(--border);border-radius:14px;
+  padding:18px 16px;display:flex;align-items:center;gap:14px;
+  cursor:pointer;transition:all .2s;background:white;
+  -webkit-tap-highlight-color:transparent;
+  min-height:64px;
 }
-.rdv-type {
-  border: 2px solid var(--border);
-  border-radius: 12px;
-  padding: 16px 12px;
-  text-align: center;
-  cursor: pointer;
-  transition: all 0.2s;
-  background: white;
+.rdv-type:active{transform:scale(0.98)}
+.rdv-type.selected{border-color:var(--bleu);background:var(--bleu-light)}
+.rdv-type .icon{font-size:32px;flex-shrink:0;width:44px;text-align:center}
+.rdv-type .info{flex:1}
+.rdv-type .label{font-size:15px;font-weight:600;color:var(--texte)}
+.rdv-type .duree{font-size:12px;color:var(--gris);margin-top:2px}
+
+@media(min-width:500px){
+  .rdv-types{flex-direction:row}
+  .rdv-type{flex-direction:column;text-align:center;padding:20px 12px;gap:8px}
+  .rdv-type .icon{width:auto}
+  .rdv-type .info{text-align:center}
 }
-.rdv-type:hover { border-color: var(--bleu); transform: translateY(-2px); }
-.rdv-type.selected { border-color: var(--bleu); background: #e8f0fe; }
-.rdv-type .icon { font-size: 28px; margin-bottom: 8px; }
-.rdv-type .label { font-size: 12px; font-weight: 600; color: var(--texte); }
-.rdv-type .duree { font-size: 11px; color: var(--gris); margin-top: 4px; }
 
 /* ── CALENDRIER ── */
-.cal-nav {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: 16px;
+.cal-nav{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:12px;
 }
-.cal-nav button {
-  background: none;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 6px 12px;
-  cursor: pointer;
-  font-size: 18px;
-  color: var(--bleu);
-  transition: background 0.2s;
+.cal-nav button{
+  background:none;border:1px solid var(--border);border-radius:10px;
+  padding:10px 16px;cursor:pointer;font-size:20px;color:var(--bleu);
+  -webkit-tap-highlight-color:transparent;
+  min-width:48px;min-height:44px;
+  display:flex;align-items:center;justify-content:center;
 }
-.cal-nav button:hover { background: var(--bg); }
-.cal-nav span {
-  font-weight: 600;
-  font-size: 15px;
-  color: var(--texte);
-  text-transform: capitalize;
-}
-.cal-grid {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
-  gap: 4px;
-  margin-bottom: 16px;
-}
-.cal-day-label {
-  text-align: center;
-  font-size: 11px;
-  font-weight: 600;
-  color: var(--gris);
-  padding: 4px;
-  text-transform: uppercase;
-}
-.cal-day {
-  text-align: center;
-  padding: 8px 4px;
-  border-radius: 8px;
-  font-size: 13px;
-  cursor: pointer;
-  transition: all 0.15s;
-  border: 1px solid transparent;
-}
-.cal-day.vide { cursor: default; }
-.cal-day.passe { color: #ccc; cursor: default; }
-.cal-day.indispo { color: #ccc; cursor: not-allowed; background: #f8f8f8; }
-.cal-day.dispo {
-  color: var(--bleu);
-  font-weight: 600;
-  border-color: #dbeafe;
-  background: #eff6ff;
-}
-.cal-day.dispo:hover { background: var(--bleu); color: white; }
-.cal-day.selected { background: var(--bleu); color: white; border-color: var(--bleu); }
+.cal-nav button:active{background:var(--bleu-light)}
+.cal-nav span{font-weight:600;font-size:15px;color:var(--texte);text-transform:capitalize}
 
-/* ── CRÉNEAUX HORAIRES ── */
-.creneaux-grid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 16px;
+.cal-grid{
+  display:grid;grid-template-columns:repeat(7,1fr);
+  gap:3px;margin-bottom:14px;
 }
-.creneau-btn {
-  padding: 8px 16px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  font-size: 13px;
-  font-weight: 500;
-  cursor: pointer;
-  background: white;
-  color: var(--texte);
-  transition: all 0.15s;
+.cal-day-label{
+  text-align:center;font-size:11px;font-weight:700;
+  color:var(--gris-light);padding:6px 2px;text-transform:uppercase;
 }
-.creneau-btn:hover { border-color: var(--bleu); color: var(--bleu); }
-.creneau-btn.selected { background: var(--bleu); color: white; border-color: var(--bleu); }
+.cal-day{
+  text-align:center;padding:10px 2px;border-radius:10px;
+  font-size:14px;cursor:pointer;transition:all .15s;
+  border:2px solid transparent;
+  min-height:44px;display:flex;align-items:center;justify-content:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.cal-day.vide{cursor:default}
+.cal-day.passe{color:#d1d5db;cursor:default}
+.cal-day.indispo{color:#d1d5db;cursor:not-allowed;background:#fafafa}
+.cal-day.dispo{
+  color:var(--bleu);font-weight:700;
+  border-color:#dbeafe;background:#eff6ff;
+}
+.cal-day.dispo:active{background:var(--bleu);color:white}
+.cal-day.selected{background:var(--bleu);color:white;border-color:var(--bleu)}
 
-/* ── SUGGESTION CLIENT ── */
-.suggestion-zone {
-  margin-top: 20px;
-  padding: 16px;
-  background: #fffbeb;
-  border: 1px dashed #fbbf24;
-  border-radius: 12px;
+/* ── CRENEAUX HORAIRES ── */
+.creneaux-titre{
+  font-size:13px;font-weight:600;color:var(--texte);margin-bottom:10px;
+  padding:10px 0 0;border-top:1px solid var(--border);
 }
-.suggestion-zone label {
-  font-size: 13px;
-  font-weight: 600;
-  color: #92400e;
-  display: block;
-  margin-bottom: 10px;
+.creneaux-grid{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.creneau-btn{
+  padding:12px 20px;border:2px solid var(--border);border-radius:10px;
+  font-size:14px;font-weight:600;cursor:pointer;
+  background:white;color:var(--texte);transition:all .15s;
+  -webkit-tap-highlight-color:transparent;
+  min-height:44px;
 }
-.suggestion-zone input {
-  width: 100%;
-  padding: 10px 14px;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  font-size: 13px;
-  background: white;
-  outline: none;
+.creneau-btn:active{transform:scale(0.96)}
+.creneau-btn.selected{background:var(--bleu);color:white;border-color:var(--bleu)}
+
+/* ── SUGGESTION ── */
+.suggestion-zone{
+  margin-top:20px;padding:16px;
+  background:#fffbeb;border:1px dashed #fbbf24;border-radius:12px;
 }
-.suggestion-zone input:focus { border-color: #f59e0b; }
-.suggestion-zone .hint { font-size: 11px; color: #92400e; margin-top: 6px; }
+.suggestion-zone label{
+  font-size:13px;font-weight:600;color:#92400e;display:block;margin-bottom:10px;
+}
+.suggestion-zone input{
+  width:100%;padding:12px 14px;border:1px solid #fde68a;
+  border-radius:10px;font-size:15px;background:white;outline:none;
+  min-height:48px;
+}
+.suggestion-zone input:focus{border-color:#f59e0b}
+.suggestion-zone .hint{font-size:11px;color:#92400e;margin-top:6px}
 
 /* ── FORMULAIRE ── */
-.form-group { margin-bottom: 16px; }
-.form-group label {
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--gris);
-  display: block;
-  margin-bottom: 6px;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
+.form-group{margin-bottom:16px}
+.form-group label{
+  font-size:12px;font-weight:600;color:var(--gris);
+  display:block;margin-bottom:6px;
+  text-transform:uppercase;letter-spacing:0.5px;
 }
-.form-group input,
-.form-group textarea {
-  width: 100%;
-  padding: 12px 16px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  font-size: 14px;
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-  transition: border 0.2s;
-  background: #fafafa;
+.form-group input,.form-group textarea{
+  width:100%;padding:14px 16px;
+  border:1px solid var(--border);border-radius:12px;
+  font-size:16px;/* 16px empeche le zoom iOS */
+  font-family:'DM Sans',sans-serif;outline:none;
+  transition:border .2s;background:#fafafa;
+  -webkit-appearance:none;
+  min-height:48px;
 }
-.form-group input:focus,
-.form-group textarea:focus { border-color: var(--bleu); background: white; }
-.form-group textarea { resize: vertical; min-height: 80px; }
-.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.form-group input:focus,.form-group textarea:focus{border-color:var(--bleu);background:white}
+.form-group textarea{resize:vertical;min-height:90px}
+.form-row{display:grid;grid-template-columns:1fr;gap:0}
+@media(min-width:500px){.form-row{grid-template-columns:1fr 1fr;gap:12px}}
 
 /* ── BOUTONS ── */
-.btn {
-  padding: 14px 28px;
-  border-radius: 10px;
-  font-size: 14px;
-  font-weight: 600;
-  font-family: 'DM Sans', sans-serif;
-  cursor: pointer;
-  border: none;
-  transition: all 0.2s;
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+.btn{
+  padding:16px 28px;border-radius:12px;
+  font-size:15px;font-weight:600;
+  font-family:'DM Sans',sans-serif;
+  cursor:pointer;border:none;transition:all .2s;
+  display:inline-flex;align-items:center;gap:8px;
+  -webkit-tap-highlight-color:transparent;
+  min-height:52px;
 }
-.btn-primary { background: var(--bleu); color: white; width: 100%; justify-content: center; }
-.btn-primary:hover { background: var(--bleu-dark); transform: translateY(-1px); }
-.btn-primary:disabled { background: #bbb; cursor: not-allowed; transform: none; }
-.btn-back {
-  background: none;
-  border: 1px solid var(--border);
-  color: var(--gris);
-  padding: 8px 16px;
-  font-size: 13px;
-  margin-bottom: 16px;
+.btn-primary{
+  background:var(--bleu);color:white;
+  width:100%;justify-content:center;
 }
-.btn-back:hover { border-color: var(--gris); }
+.btn-primary:active{background:var(--bleu-dark);transform:scale(0.98)}
+.btn-primary:disabled{background:#bbb;cursor:not-allowed;transform:none}
+.btn-back{
+  background:none;border:1px solid var(--border);
+  color:var(--gris);padding:10px 16px;font-size:14px;margin-bottom:14px;
+  min-height:44px;
+}
+.btn-back:active{background:#f0f0f0}
 
-/* ── RÉSUMÉ ── */
-.recap {
-  background: #f0fdf4;
-  border: 1px solid #bbf7d0;
-  border-radius: 12px;
-  padding: 16px 20px;
-  margin-bottom: 20px;
+/* ── RECAP ── */
+.recap{
+  background:#f0fdf4;border:1px solid #bbf7d0;
+  border-radius:12px;padding:16px 18px;margin-bottom:20px;
 }
-.recap-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
-.recap-item:last-child { margin-bottom: 0; }
-.recap-label { font-size: 12px; color: var(--gris); min-width: 80px; }
-.recap-value { font-size: 13px; font-weight: 600; color: var(--texte); }
+.recap-item{display:flex;gap:10px;align-items:flex-start;margin-bottom:10px}
+.recap-item:last-child{margin-bottom:0}
+.recap-label{font-size:12px;color:var(--gris);min-width:70px;padding-top:1px}
+.recap-value{font-size:14px;font-weight:600;color:var(--texte)}
 
 /* ── SUCCESS ── */
-.success-card {
-  text-align: center;
-  padding: 48px 28px;
+.success-card{text-align:center;padding:48px 24px}
+.success-icon{font-size:56px;margin-bottom:16px}
+.success-card h2{
+  font-family:'DM Serif Display',serif;
+  font-size:22px;color:var(--vert);margin-bottom:10px;
 }
-.success-icon { font-size: 64px; margin-bottom: 20px; }
-.success-card h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 24px;
-  color: var(--vert);
-  margin-bottom: 12px;
-}
-.success-card p { color: var(--gris); font-size: 14px; line-height: 1.6; }
+.success-card p{color:var(--gris);font-size:14px;line-height:1.6}
 
-/* ── CHARGEMENT ── */
-.loading {
-  text-align: center;
-  padding: 40px;
-  color: var(--gris);
-  font-size: 14px;
+/* ── LOADING / TOAST ── */
+.loading{text-align:center;padding:40px 20px;color:var(--gris);font-size:14px}
+.spinner-inline{
+  display:inline-block;width:16px;height:16px;
+  border:2px solid #e0e0e0;border-top-color:var(--bleu);
+  border-radius:50%;animation:spin .8s linear infinite;
+  vertical-align:middle;margin-right:8px;
 }
-.spinner-inline {
-  display: inline-block;
-  width: 16px; height: 16px;
-  border: 2px solid #e0e0e0;
-  border-top-color: var(--bleu);
-  border-radius: 50%;
-  animation: spin 0.8s linear infinite;
-  vertical-align: middle;
-  margin-right: 8px;
+@keyframes spin{to{transform:rotate(360deg)}}
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%);
+  background:#1a1a2e;color:white;padding:14px 24px;border-radius:40px;
+  font-size:14px;z-index:1000;display:none;
+  box-shadow:0 8px 32px rgba(0,0,0,0.25);
+  max-width:90vw;text-align:center;
 }
-@keyframes spin { to { transform: rotate(360deg); } }
+.toast.show{display:block}
 
-.toast {
-  position: fixed;
-  bottom: 24px; left: 50%;
-  transform: translateX(-50%);
-  background: #1a1a2e;
-  color: white;
-  padding: 12px 24px;
-  border-radius: 40px;
-  font-size: 13px;
-  z-index: 1000;
-  display: none;
-  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
-}
-.toast.show { display: block; }
-
-@media (max-width: 480px) {
-  .rdv-types { grid-template-columns: 1fr; }
-  .form-row  { grid-template-columns: 1fr; }
-  .card-body { padding: 16px; }
+/* ── SAFE AREA (iPhone notch) ── */
+@supports(padding-bottom:env(safe-area-inset-bottom)){
+  body{padding-bottom:env(safe-area-inset-bottom)}
 }
 </style>
 </head>
 <body>
 
 <div class="hero">
-  <div class="hero-logo">POLYZEN 3D • Impression 3D & Gravure Laser</div>
+  <div class="hero-logo">POLYZEN 3D &#x2022; Impression 3D & Gravure Laser</div>
   <h1>Prenons rendez-vous</h1>
-  <p>Choisissez un créneau disponible ou suggérez-moi vos disponibilités</p>
+  <p>Choisissez un creneau disponible ou suggerez-moi vos disponibilites</p>
 </div>
 
 <div class="container">
@@ -386,127 +289,120 @@ body {
     <div class="step-dot" id="dot-4"></div>
   </div>
 
-  <!-- ÉTAPE 1 — Type de RDV -->
+  <!-- ETAPE 1 — Type de RDV -->
   <div id="step-1">
     <div class="card">
       <div class="card-header">
         <h2>Type de rendez-vous</h2>
-        <p>Sélectionnez la nature de notre échange</p>
+        <p>Selectionnez la nature de notre echange</p>
       </div>
       <div class="card-body">
         <div class="rdv-types">
-          <div class="rdv-type" onclick="choisirType('visio')">
-            <div class="icon">🖥️</div>
-            <div class="label">Visio</div>
-            <div class="duree">~30 min • Google Meet</div>
+          <div class="rdv-type" onclick="choisirType('visio')" id="type-visio">
+            <div class="icon">&#x1F5A5;&#xFE0F;</div>
+            <div class="info"><div class="label">Visio</div><div class="duree">~30 min &#x2022; Google Meet</div></div>
           </div>
-          <div class="rdv-type" onclick="choisirType('client')">
-            <div class="icon">🚗</div>
-            <div class="label">Chez vous</div>
-            <div class="duree">~30 min + déplacement</div>
-          </div>
-          <div class="rdv-type" onclick="choisirType('recup')">
-            <div class="icon">📦</div>
-            <div class="label">Récupération</div>
-            <div class="duree">~15 min • Sames 64520</div>
+          <div class="rdv-type" onclick="choisirType('recup')" id="type-recup">
+            <div class="icon">&#x1F4E6;</div>
+            <div class="info"><div class="label">Recuperation / Depot</div><div class="duree">~15 min &#x2022; Sames 64520</div></div>
           </div>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ÉTAPE 2 — Calendrier -->
+  <!-- ETAPE 2 — Calendrier -->
   <div id="step-2" style="display:none">
-    <button class="btn btn-back" onclick="retour(1)">← Retour</button>
+    <button class="btn btn-back" onclick="retour(1)">&#x2190; Retour</button>
     <div class="card">
       <div class="card-header">
-        <h2 id="step2-titre">Choisissez un créneau</h2>
-        <p>Créneaux disponibles Lun→Ven, 9h→17h</p>
+        <h2 id="step2-titre">Choisissez un creneau</h2>
+        <p>Creneaux disponibles Lun&#x2192;Ven, 9h&#x2192;17h</p>
       </div>
       <div class="card-body">
         <div id="cal-loading" class="loading">
-          <span class="spinner-inline"></span>Chargement des disponibilités...
+          <span class="spinner-inline"></span>Chargement des disponibilites...
         </div>
         <div id="cal-content" style="display:none">
           <div class="cal-nav">
-            <button onclick="changerMois(-1)">‹</button>
+            <button onclick="changerMois(-1)">&#x2039;</button>
             <span id="cal-mois-label"></span>
-            <button onclick="changerMois(1)">›</button>
+            <button onclick="changerMois(1)">&#x203A;</button>
           </div>
           <div class="cal-grid" id="cal-grid"></div>
           <div id="creneaux-container" style="display:none">
-            <div style="font-size:13px;font-weight:600;color:var(--texte);margin-bottom:10px">
+            <div class="creneaux-titre">
               Horaires disponibles le <span id="jour-selectionne-label"></span>
             </div>
             <div class="creneaux-grid" id="creneaux-list"></div>
           </div>
           <div class="suggestion-zone" style="margin-top:20px">
-            <label>💡 Vous préférez suggérer un autre créneau ?</label>
-            <input type="datetime-local" id="creneau-suggere" placeholder="Date et heure souhaitées">
-            <div class="hint">Je reviendrai vers vous pour confirmer la disponibilité.</div>
+            <label>Vous preferez suggerer un autre creneau ?</label>
+            <input type="datetime-local" id="creneau-suggere">
+            <div class="hint">Je reviendrai vers vous pour confirmer la disponibilite.</div>
           </div>
         </div>
         <div style="margin-top:20px">
           <button class="btn btn-primary" id="btn-step2" onclick="validerCreneau()" disabled>
-            Continuer →
+            Continuer &#x2192;
           </button>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- ÉTAPE 3 — Vos coordonnées -->
+  <!-- ETAPE 3 — Coordonnees -->
   <div id="step-3" style="display:none">
-    <button class="btn btn-back" onclick="retour(2)">← Retour</button>
+    <button class="btn btn-back" onclick="retour(2)">&#x2190; Retour</button>
     <div class="card">
       <div class="card-header">
-        <h2>Vos coordonnées</h2>
+        <h2>Vos coordonnees</h2>
         <p>Pour confirmer votre rendez-vous</p>
       </div>
       <div class="card-body">
         <div class="form-row">
           <div class="form-group">
-            <label>Prénom & Nom *</label>
-            <input type="text" id="f-nom" placeholder="Jean Dupont">
+            <label>Prenom & Nom *</label>
+            <input type="text" id="f-nom" placeholder="Jean Dupont" autocomplete="name">
           </div>
           <div class="form-group">
             <label>Email *</label>
-            <input type="email" id="f-email" placeholder="jean@email.fr">
+            <input type="email" id="f-email" placeholder="jean@email.fr" autocomplete="email">
           </div>
         </div>
         <div class="form-group">
-          <label>Téléphone</label>
-          <input type="tel" id="f-tel" placeholder="06 XX XX XX XX">
+          <label>Telephone</label>
+          <input type="tel" id="f-tel" placeholder="06 XX XX XX XX" autocomplete="tel">
         </div>
         <div id="champ-adresse" style="display:none">
           <div class="form-group">
             <label>Votre adresse *</label>
-            <input type="text" id="f-adresse" placeholder="123 rue de la Paix, 64100 Bayonne">
+            <input type="text" id="f-adresse" placeholder="123 rue de la Paix, 64100 Bayonne" autocomplete="street-address">
           </div>
         </div>
         <div class="form-group">
           <label>Message (optionnel)</label>
-          <textarea id="f-message" placeholder="Décrivez brièvement votre projet ou votre demande..."></textarea>
+          <textarea id="f-message" placeholder="Decrivez brievement votre projet ou votre demande..."></textarea>
         </div>
         <button class="btn btn-primary" onclick="validerFormulaire()">
-          Vérifier et confirmer →
+          Verifier et confirmer &#x2192;
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ÉTAPE 4 — Récapitulatif -->
+  <!-- ETAPE 4 — Recapitulatif -->
   <div id="step-4" style="display:none">
-    <button class="btn btn-back" onclick="retour(3)">← Retour</button>
+    <button class="btn btn-back" onclick="retour(3)">&#x2190; Retour</button>
     <div class="card">
       <div class="card-header">
-        <h2>Récapitulatif</h2>
-        <p>Vérifiez les informations avant d'envoyer</p>
+        <h2>Recapitulatif</h2>
+        <p>Verifiez les informations avant d'envoyer</p>
       </div>
       <div class="card-body">
         <div class="recap" id="recap-content"></div>
         <button class="btn btn-primary" id="btn-envoyer" onclick="envoyerDemande()">
-          ✉️ Envoyer ma demande de RDV
+          Envoyer ma demande de RDV
         </button>
       </div>
     </div>
@@ -516,11 +412,11 @@ body {
   <div id="step-success" style="display:none">
     <div class="card">
       <div class="success-card">
-        <div class="success-icon">✅</div>
-        <h2>Demande envoyée !</h2>
-        <p>Votre demande a bien été transmise à Mickaël.<br>
+        <div class="success-icon">&#x2705;</div>
+        <h2>Demande envoyee !</h2>
+        <p>Votre demande a bien ete transmise a Mickael.<br>
         Vous recevrez une confirmation par email sous peu.<br><br>
-        <span style="color:#1a73e8;font-weight:600">POLYZEN 3D • Impression 3D & Gravure Laser</span></p>
+        <span style="color:#1a73e8;font-weight:600">POLYZEN 3D &#x2022; Impression 3D & Gravure Laser</span></p>
       </div>
     </div>
   </div>
@@ -531,7 +427,6 @@ body {
 <script>
 var APP_URL = '<?!= ScriptApp.getService().getUrl() ?>';
 
-// État de l'application
 var etat = {
   typeRdv:         null,
   creneauxDispos:  [],
@@ -541,11 +436,10 @@ var etat = {
   calMoisOffset:   0
 };
 
-var MOIS = ['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'];
+var MOIS = ['Janvier','Fevrier','Mars','Avril','Mai','Juin','Juillet','Aout','Septembre','Octobre','Novembre','Decembre'];
 var JOURS_LABELS = ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'];
-var TYPE_LABELS = { visio: '🖥️ Visio', client: '🚗 Chez vous', recup: '📦 Récupération' };
+var TYPE_LABELS = { visio: 'Visio', client: 'Chez vous', recup: 'Recuperation / Depot' };
 
-// ── NAVIGATION ──
 function afficherStep(n) {
   [1,2,3,4].forEach(function(i) {
     document.getElementById('step-' + i).style.display = i === n ? '' : 'none';
@@ -553,6 +447,7 @@ function afficherStep(n) {
     dot.className = 'step-dot' + (i < n ? ' done' : i === n ? ' active' : '');
   });
   document.getElementById('step-success').style.display = 'none';
+  window.scrollTo({top: 0, behavior: 'smooth'});
 }
 
 function retour(n) { afficherStep(n); }
@@ -564,27 +459,20 @@ function toast(msg) {
   setTimeout(function() { t.className = 'toast'; }, 3000);
 }
 
-// ── ÉTAPE 1 — Type de RDV ──
+// ── ETAPE 1 ──
 function choisirType(type) {
   etat.typeRdv = type;
   document.querySelectorAll('.rdv-type').forEach(function(el) { el.classList.remove('selected'); });
-  event.currentTarget.classList.add('selected');
-
-  // Afficher champ adresse si chez le client
+  document.getElementById('type-' + type).classList.add('selected');
   document.getElementById('champ-adresse').style.display = type === 'client' ? '' : 'none';
-
-  // Titre étape 2
-  document.getElementById('step2-titre').textContent = 'Créneau — ' + TYPE_LABELS[type];
-
-  afficherStep(2);
-  chargerCreneaux();
+  document.getElementById('step2-titre').textContent = 'Creneau — ' + TYPE_LABELS[type];
+  setTimeout(function() { afficherStep(2); chargerCreneaux(); }, 200);
 }
 
-// ── ÉTAPE 2 — Calendrier ──
+// ── ETAPE 2 ──
 function chargerCreneaux() {
   document.getElementById('cal-loading').style.display = '';
   document.getElementById('cal-content').style.display = 'none';
-
   fetch(APP_URL, {
     method: 'POST',
     body: JSON.stringify({ action: 'getCreneaux', typeRdv: etat.typeRdv })
@@ -598,14 +486,15 @@ function chargerCreneaux() {
     renderCalendrier();
   })
   .catch(function() {
-    document.getElementById('cal-loading').innerHTML = '⚠️ Erreur de chargement. Utilisez le champ de suggestion ci-dessous.';
+    document.getElementById('cal-loading').innerHTML = 'Erreur de chargement. Utilisez le champ de suggestion ci-dessous.';
+    document.getElementById('cal-content').style.display = '';
   });
 }
 
 function changerMois(dir) {
   etat.calMoisOffset += dir;
   etat.jourSelectionne = null;
-  etat.creneauChoisi   = null;
+  etat.creneauChoisi = null;
   document.getElementById('creneaux-container').style.display = 'none';
   renderCalendrier();
 }
@@ -614,11 +503,9 @@ function renderCalendrier() {
   var aujourd = new Date();
   var ref = new Date(aujourd.getFullYear(), aujourd.getMonth() + etat.calMoisOffset, 1);
   document.getElementById('cal-mois-label').textContent = MOIS[ref.getMonth()] + ' ' + ref.getFullYear();
-
   var grid = document.getElementById('cal-grid');
   grid.innerHTML = '';
 
-  // En-têtes jours
   JOURS_LABELS.forEach(function(j) {
     var el = document.createElement('div');
     el.className = 'cal-day-label';
@@ -626,15 +513,13 @@ function renderCalendrier() {
     grid.appendChild(el);
   });
 
-  // Jours vides avant le 1er
-  var premierJour = ref.getDay(); // 0=dim
+  var premierJour = ref.getDay();
   for (var v = 0; v < premierJour; v++) {
     var vide = document.createElement('div');
     vide.className = 'cal-day vide';
     grid.appendChild(vide);
   }
 
-  // Grouper les créneaux par date
   var creneauxParJour = {};
   etat.creneauxDispos.forEach(function(c) {
     var d = new Date(c.debut);
@@ -643,37 +528,35 @@ function renderCalendrier() {
     creneauxParJour[key].push(c);
   });
 
-  // Nb jours dans le mois
   var nbJours = new Date(ref.getFullYear(), ref.getMonth() + 1, 0).getDate();
-
   for (var j = 1; j <= nbJours; j++) {
     var date = new Date(ref.getFullYear(), ref.getMonth(), j);
-    var key  = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate();
-    var el   = document.createElement('div');
+    var key = date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate();
+    var el = document.createElement('div');
     el.textContent = j;
 
     var estPasse = date < aujourd && date.toDateString() !== aujourd.toDateString();
-    var aDispo   = creneauxParJour[key] && creneauxParJour[key].length > 0;
+    var aDispo = creneauxParJour[key] && creneauxParJour[key].length > 0;
     var selectionne = etat.jourSelectionne && etat.jourSelectionne.toDateString() === date.toDateString();
 
-    if (estPasse)    { el.className = 'cal-day passe'; }
-    else if (aDispo) {
+    if (estPasse) {
+      el.className = 'cal-day passe';
+    } else if (aDispo) {
       el.className = 'cal-day dispo' + (selectionne ? ' selected' : '');
       el.onclick = (function(d, crens) {
         return function() { selectionnerJour(d, crens); };
       })(date, creneauxParJour[key]);
-    } else           { el.className = 'cal-day indispo'; }
-
+    } else {
+      el.className = 'cal-day indispo';
+    }
     grid.appendChild(el);
   }
 }
 
 function selectionnerJour(date, creneaux) {
   etat.jourSelectionne = date;
-  etat.creneauChoisi   = null;
+  etat.creneauChoisi = null;
   renderCalendrier();
-
-  // Afficher les créneaux du jour
   document.getElementById('creneaux-container').style.display = '';
   var label = ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'][date.getDay()];
   document.getElementById('jour-selectionne-label').textContent =
@@ -689,31 +572,31 @@ function selectionnerJour(date, creneaux) {
     btn.onclick = function() {
       document.querySelectorAll('.creneau-btn').forEach(function(b) { b.classList.remove('selected'); });
       btn.classList.add('selected');
-      etat.creneauChoisi  = c.debut;
+      etat.creneauChoisi = c.debut;
       etat.creneauSuggere = null;
       document.getElementById('creneau-suggere').value = '';
       document.getElementById('btn-step2').disabled = false;
     };
     list.appendChild(btn);
   });
-
   document.getElementById('btn-step2').disabled = true;
+
+  // Scroller vers les creneaux sur mobile
+  setTimeout(function() {
+    document.getElementById('creneaux-container').scrollIntoView({behavior:'smooth',block:'center'});
+  }, 100);
 }
 
 function validerCreneau() {
   var suggere = document.getElementById('creneau-suggere').value;
-  if (suggere) {
-    etat.creneauSuggere = suggere;
-    etat.creneauChoisi  = null;
-  }
+  if (suggere) { etat.creneauSuggere = suggere; etat.creneauChoisi = null; }
   if (!etat.creneauChoisi && !etat.creneauSuggere) {
-    toast('Choisissez un créneau ou suggérez une date');
+    toast('Choisissez un creneau ou suggerez une date');
     return;
   }
   afficherStep(3);
 }
 
-// Permettre la validation si suggestion saisie
 document.addEventListener('DOMContentLoaded', function() {
   var sugInput = document.getElementById('creneau-suggere');
   if (sugInput) {
@@ -729,9 +612,9 @@ document.addEventListener('DOMContentLoaded', function() {
   }
 });
 
-// ── ÉTAPE 3 — Formulaire ──
+// ── ETAPE 3 ──
 function validerFormulaire() {
-  var nom   = document.getElementById('f-nom').value.trim();
+  var nom = document.getElementById('f-nom').value.trim();
   var email = document.getElementById('f-email').value.trim();
   if (!nom || !email) { toast('Nom et email obligatoires'); return; }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { toast('Email invalide'); return; }
@@ -740,28 +623,27 @@ function validerFormulaire() {
     return;
   }
 
-  // Construire le récap
   var creneauLabel = etat.creneauChoisi ?
     (function() {
       var d = new Date(etat.creneauChoisi);
       return ['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'][d.getDay()] +
-             ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' à ' +
+             ' ' + d.getDate() + ' ' + MOIS[d.getMonth()] + ' a ' +
              String(d.getHours()).padStart(2,'0') + 'h' + String(d.getMinutes()).padStart(2,'0');
     })() :
     'Suggestion : ' + etat.creneauSuggere;
 
   document.getElementById('recap-content').innerHTML =
     '<div class="recap-item"><span class="recap-label">Type</span><span class="recap-value">' + TYPE_LABELS[etat.typeRdv] + '</span></div>' +
-    '<div class="recap-item"><span class="recap-label">Créneau</span><span class="recap-value" style="color:var(--bleu)">' + creneauLabel + '</span></div>' +
+    '<div class="recap-item"><span class="recap-label">Creneau</span><span class="recap-value" style="color:var(--bleu)">' + creneauLabel + '</span></div>' +
     '<div class="recap-item"><span class="recap-label">Nom</span><span class="recap-value">' + nom + '</span></div>' +
     '<div class="recap-item"><span class="recap-label">Email</span><span class="recap-value">' + email + '</span></div>' +
-    (document.getElementById('f-tel').value ? '<div class="recap-item"><span class="recap-label">Tél</span><span class="recap-value">' + document.getElementById('f-tel').value + '</span></div>' : '') +
+    (document.getElementById('f-tel').value ? '<div class="recap-item"><span class="recap-label">Tel</span><span class="recap-value">' + document.getElementById('f-tel').value + '</span></div>' : '') +
     (etat.typeRdv === 'client' ? '<div class="recap-item"><span class="recap-label">Adresse</span><span class="recap-value">' + document.getElementById('f-adresse').value + '</span></div>' : '');
 
   afficherStep(4);
 }
 
-// ── ÉTAPE 4 — Envoi ──
+// ── ETAPE 4 ──
 function envoyerDemande() {
   var btn = document.getElementById('btn-envoyer');
   btn.disabled = true;
@@ -788,33 +670,32 @@ function envoyerDemande() {
         document.getElementById('dot-' + i).className = 'step-dot done';
       });
       document.getElementById('step-success').style.display = '';
+      window.scrollTo({top: 0, behavior: 'smooth'});
     } else {
-      toast('Erreur : ' + (res.erreur || 'Réessayez'));
+      toast('Erreur : ' + (res.erreur || 'Reessayez'));
       btn.disabled = false;
-      btn.innerHTML = '✉️ Envoyer ma demande de RDV';
+      btn.textContent = 'Envoyer ma demande de RDV';
     }
   })
   .catch(function() {
-    toast('Erreur réseau. Réessayez.');
+    toast('Erreur reseau. Reessayez.');
     btn.disabled = false;
-    btn.innerHTML = '✉️ Envoyer ma demande de RDV';
+    btn.textContent = 'Envoyer ma demande de RDV';
   });
 }
 
-// ── Pré-sélection du type RDV depuis l'URL (?type=visio|client|recup) ──
+// ── Pre-selection du type RDV depuis l URL (?type=visio|client|recup) ──
 (function() {
   try {
     var params = new URLSearchParams(window.location.search);
     var typeParam = params.get('type');
     if (typeParam && ['visio','client','recup'].indexOf(typeParam) !== -1) {
-      // Attendre que la page soit prête puis auto-sélectionner
       window.addEventListener('load', function() {
         setTimeout(function() { choisirType(typeParam); }, 300);
       });
     }
   } catch(e) {}
 })();
-
 </script>
 </body>
 </html>
