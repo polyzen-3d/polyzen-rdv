@@ -165,6 +165,10 @@ body{font-family:Arial,sans-serif;background:#f0f4ff;color:#1a1a2e;min-height:10
         <label>Téléphone</label>
         <input type="tel" id="f-tel" placeholder="06 XX XX XX XX">
       </div>
+      <div class="modal-field">
+        <label>Email client</label>
+        <input type="email" id="f-email" placeholder="client@exemple.fr">
+      </div>
       <div class="modal-field full">
         <label>Description de la pièce *</label>
         <input type="text" id="f-piece" placeholder="Ex: Phare avant voiture de circuit - reproduction">
@@ -323,6 +327,7 @@ function renderFiches() {
           '<div class="detail-item"><div class="detail-label">Date depot</div><div class="detail-value">' + dateAff + '</div></div>' +
           '<div class="detail-item"><div class="detail-label">Client</div><div class="detail-value">' + (f.client||'—') + '</div></div>' +
           '<div class="detail-item"><div class="detail-label">Telephone</div><div class="detail-value">' + (f.tel||'—') + '</div></div>' +
+          '<div class="detail-item"><div class="detail-label">Email</div><div class="detail-value">' + (f.email||'—') + '</div></div>' +
           '<div class="detail-item"><div class="detail-label">Matiere</div><div class="detail-value">' + (f.matiere||'—') + '</div></div>' +
           '<div class="detail-item"><div class="detail-label">Couleur</div><div class="detail-value">' + (f.couleur||'—') + '</div></div>' +
         '</div>' +
@@ -362,6 +367,7 @@ function ouvrirModal(idx) {
     document.getElementById('f-date').value   = f.date || today;
     document.getElementById('f-client').value = f.client || '';
     document.getElementById('f-tel').value    = f.tel || '';
+    document.getElementById('f-email').value  = f.email || '';
     document.getElementById('f-piece').value  = f.piece || '';
     document.getElementById('f-matiere').value = f.matiere || '';
     document.getElementById('f-couleur').value = f.couleur || '';
@@ -372,6 +378,7 @@ function ouvrirModal(idx) {
     document.getElementById('f-date').value   = today;
     document.getElementById('f-client').value = '';
     document.getElementById('f-tel').value    = '';
+    document.getElementById('f-email').value  = '';
     document.getElementById('f-piece').value  = '';
     document.getElementById('f-matiere').value = '';
     document.getElementById('f-couleur').value = '';
@@ -391,6 +398,7 @@ function lireFicheDepuisModal() {
     date:    document.getElementById('f-date').value,
     client:  document.getElementById('f-client').value.trim(),
     tel:     document.getElementById('f-tel').value.trim(),
+    email:   document.getElementById('f-email').value.trim(),
     piece:   document.getElementById('f-piece').value.trim(),
     matiere: document.getElementById('f-matiere').value.trim(),
     couleur: document.getElementById('f-couleur').value.trim(),
@@ -488,6 +496,8 @@ function imprimerFiche(i) {
       '<td style="padding:5px 0;font-weight:800;font-size:14px">' + f.client + '</td></tr>' +
       '<tr style="background:#f8f9fa"><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;vertical-align:top">TEL</td>' +
       '<td style="padding:5px 0;font-weight:700;font-size:14px">' + (f.tel || '—') + '</td></tr>' +
+      '<tr><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;vertical-align:top">EMAIL</td>' +
+      '<td style="padding:5px 0;font-weight:600">' + (f.email || '—') + '</td></tr>' +
       '<tr><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px;vertical-align:top">PIECE</td>' +
       '<td style="padding:5px 0;font-weight:600">' + (f.piece || '—') + '</td></tr>' +
       '<tr style="background:#f8f9fa"><td style="padding:5px 10px 5px 0;color:#888;font-weight:700;font-size:11px">MATIERE</td>' +
